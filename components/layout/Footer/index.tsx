@@ -67,7 +67,8 @@ const FooterColumn = ({
 
 /**
  * The site footer, a navy rounded panel: the logo and one sentence, the Legal,
- * Social and Language columns, then the copyright year under a hairline. After a
+ * Social and Language columns, and the copyright year. Below 768px the Language
+ * column takes the full width and lists the languages in a row. After a
  * closing call to action (the last block of a page, also navy) it loses its top
  * corners and its top margin, so the two read as one panel
  */
@@ -76,6 +77,7 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
   const locale = globalPageProps.params.locale;
   const footerLinks = layout?.footerLinks ?? [];
   const socialMediaLinks = layout?.socialMediaLinks ?? [];
+  const year = `© ${new Date().getFullYear()}`;
 
   return (
     // lang lets the browser hyphenate the localized link titles
@@ -116,9 +118,9 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
                 <DatoStructuredText data={layout.footerSubtitle} />
               </div>
             )}
-            {/* The year sits at the foot of this column, level with the last links */}
-            <p className="mt-6 text-small text-surface/60 lg:mt-auto lg:pt-6">
-              © {new Date().getFullYear()}
+            {/* From 1024px the year sits at the foot of this column, level with the last links */}
+            <p className="mt-auto hidden pt-6 text-small text-surface/60 lg:block">
+              {year}
             </p>
           </div>
 
@@ -184,15 +186,21 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
             <FooterColumn
               id="footer-language"
               title={uiLabel(locale, 'language')}
-              className="col-span-2"
+              className="col-span-full md:col-span-2"
             >
               <FooterLanguages
                 globalPageProps={globalPageProps}
                 languages={languages}
+                className="flex flex-wrap gap-x-5 md:block"
                 linkClassName={linkClass}
               />
             </FooterColumn>
           )}
+
+          {/* Narrower screens stack the columns, so the year closes the footer under a hairline */}
+          <p className="col-span-full border-surface/15 border-t pt-6 text-small text-surface/60 lg:hidden">
+            {year}
+          </p>
         </div>
       </div>
     </footer>

@@ -8,6 +8,8 @@ import type { ResolvedGlobalPageProps } from '@/utils/globalPageProps';
 type Props = {
   globalPageProps: ResolvedGlobalPageProps;
   languages: SiteLocale[];
+  /** Classes of the list */
+  className?: string;
   linkClassName: string;
 };
 
@@ -15,12 +17,13 @@ type Props = {
 const FooterLanguages = ({
   globalPageProps,
   languages,
+  className,
   linkClassName,
 }: Props) => {
   const { links } = useLanguageLinks(globalPageProps, languages);
 
   return (
-    <ul>
+    <ul className={className}>
       {links.map((link) => (
         <li key={link.locale}>
           <Link
