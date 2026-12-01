@@ -71,7 +71,7 @@ const Content: ContentComponent<PageProps, Query> = ({
 
   return (
     <>
-      <article className="container-page pt-(--page-top)">
+      <article className="container-page pt-6 md:pt-(--page-top)">
         <header className={COLUMN}>
           {post.tags.length > 0 && (
             <ul
