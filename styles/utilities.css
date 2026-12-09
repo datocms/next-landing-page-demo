@@ -109,7 +109,8 @@
 /* One gap between any two neighbours, whatever they are. A plain section leaves
    the gap below itself, so what follows never adds a second one: the next plain
    section gives up its top padding, a tinted panel or the footer its top margin.
-   Tinted panels that follow each other sit one inset apart. Written outside the
+   Tinted panels that follow each other sit one inset apart (from 1024px; below it,
+   where panels run edge to edge, they meet). Written outside the
    utilities layer so the rhythm wins over a section's own utilities */
 main > .section:first-child:not(.band):not(.panel) {
   padding-top: var(--page-top);
@@ -204,11 +205,12 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
   }
 }
 
-/* A full-width rounded panel: it stops --inset short of the viewport on both sides.
-   The content inside still uses container-page */
+/* A full-width panel: from 1024px it stops --inset short of the viewport on both sides
+   with rounded corners, below it runs edge to edge (styles/tokens.css). The content
+   inside still uses container-page */
 @utility panel {
   margin-inline: var(--inset);
-  border-radius: var(--radius-frame);
+  border-radius: var(--panel-radius);
 }
 /* The tinted panel (hero, reviews): one pale tint easing into a slightly deeper one */
 @utility panel-tint {
@@ -225,7 +227,7 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
 /* A quiet band behind a whole section (reviews, a feature list): the tinted panel */
 @utility band {
   margin-inline: var(--inset);
-  border-radius: var(--radius-frame);
+  border-radius: var(--panel-radius);
   background-image: linear-gradient(180deg, var(--pale), var(--ice));
 }
 

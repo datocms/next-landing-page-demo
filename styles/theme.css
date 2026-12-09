@@ -36,7 +36,7 @@
   --radius-control: 14px; /* inputs, menus, small controls */
   --radius-tile: 16px; /* small cards inside a card, code blocks */
   --radius-card: 28px; /* cards and tiles */
-  --radius-frame: 36px; /* the full-width panels: hero, tinted bands, the closing panel */
+  --radius-frame: 36px; /* the full-width panels from 1024px: hero, tinted bands, the closing panel */
   --radius-media: 24px; /* photographs, video, covers */
 
   /* Shadows: a faint one under cards and buttons, a deeper one under menus and the hero image */
