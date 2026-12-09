@@ -5,6 +5,7 @@ import ContentLink from '@/components/datocms/ContentLink';
 import DraftModeToggle from '@/components/datocms/DraftModeToggle';
 import UiStringsProvider from '@/components/i18n/UiStringsProvider';
 import CustomColor from '@/components/layout/CustomColor';
+import FramedMark from '@/components/layout/FramedMark';
 import InstantHistoryScroll from '@/components/layout/InstantHistoryScroll';
 import { TagFragment } from '@/lib/datocms/commonFragments';
 import { executeQuery } from '@/lib/datocms/executeQuery';
@@ -73,6 +74,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       style={{ viewTransitionName: 'root' }}
     >
       <body className="font-sans">
+        <FramedMark />
         {/* Without a Layout record, the default accent of styles/tokens.css (#4a6cf7) */}
         <CustomColor
           r={data.layout?.mainColor.red ?? 74}

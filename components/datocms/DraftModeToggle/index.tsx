@@ -88,7 +88,9 @@ export default function DraftModeToggle({ isDraft, locale }: Props) {
         className={buttonClass({
           variant: isDraft ? 'ink' : 'secondary',
           size: 'sm',
-          className: 'fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6',
+          // Hidden when DatoCMS frames the site: the editor turns Draft Mode on and off there
+          className:
+            'fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6 in-data-framed:hidden',
         })}
       >
         {uiString(locale, isDraft ? 'exitDraftMode' : 'enterDraftMode')}
