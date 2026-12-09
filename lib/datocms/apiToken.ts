@@ -65,28 +65,64 @@ type SiteResponse = {
  * its own, so it comes from the Content Management API instead of an
  * environment variable. The token's role can read it because it can manage
  * shared filters (try.datocms.com sets that up).
+ *
+ * It does not change, so each server instance keeps it for a while: in Draft
+ * Mode every page change would otherwise wait for this request before its
+ * content query could start.
  */
 export const getBaseEditingUrl = cache(
   async (apiToken: string): Promise<string | undefined> => {
-    try {
-      const response = await fetch('https://site-api.datocms.com/site', {
-        headers: {
-          Authorization: `Bearer ${apiToken}`,
-          Accept: 'application/json',
-          'X-Api-Version': '3',
-        },
-        cache: 'no-store',
+    const known = editingUrls.get(apiToken);
+    if (known && Date.now() <= known.expireAt) return known.url;
+
+    const url = await fetchBaseEditingUrl(apiToken);
+    // A failed lookup is retried on the next request
+    if (url)
+      remember(editingUrls, apiToken, {
+        url,
+        expireAt: Date.now() + EDITING_URL_TTL_MS,
       });
-
-      if (response.ok) {
-        const body = (await response.json()) as SiteResponse;
-        const internalDomain = body.data?.attributes?.internal_domain;
-        if (internalDomain) return `https://${internalDomain}`;
-      }
-    } catch (error) {
-      console.error(error);
-    }
-
-    return undefined;
+    return url;
   },
 );
+
+const EDITING_URL_TTL_MS = 10 * 60_000;
+const editingUrls = new Map<string, { url: string; expireAt: number }>();
+
+/** Stores an entry, first dropping the expired ones once the map has grown */
+export function remember<Value extends { expireAt: number }>(
+  map: Map<string, Value>,
+  key: string,
+  value: Value,
+) {
+  if (map.size >= 500) {
+    const now = Date.now();
+    for (const [k, v] of map) if (v.expireAt < now) map.delete(k);
+  }
+  map.set(key, value);
+}
+
+async function fetchBaseEditingUrl(
+  apiToken: string,
+): Promise<string | undefined> {
+  try {
+    const response = await fetch('https://site-api.datocms.com/site', {
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        Accept: 'application/json',
+        'X-Api-Version': '3',
+      },
+      cache: 'no-store',
+    });
+
+    if (response.ok) {
+      const body = (await response.json()) as SiteResponse;
+      const internalDomain = body.data?.attributes?.internal_domain;
+      if (internalDomain) return `https://${internalDomain}`;
+    }
+  } catch (error) {
+    console.error(error);
+  }
+
+  return undefined;
+}
