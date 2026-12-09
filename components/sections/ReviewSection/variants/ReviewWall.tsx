@@ -11,26 +11,27 @@ import WallWindow from './WallWindow';
 
 /** Columns in one tile of the plane; the plane is two tiles side by side */
 const COLUMNS = 5;
-/** A column's run holds the testimonials, repeated until it has at least this many cards */
-const MIN_RUN = 6;
-/** Cards hung under a run so the window stays full until the loop restarts */
+/** The fewest cards a column loops through (all of them, with fewer testimonials) */
+const MIN_RUN = 4;
+/** Cards hung under a column's run so the window stays full until its loop restarts */
 const TAIL = 5;
 /** Each column's upward offset, in --stagger units */
 const OFFSETS = [0, 9, 4, 13, 6];
-/** Vertical drift: seconds per card in a run (about 18px a second) */
+/** Vertical drift: seconds per card in a column's run (about 14px a second) */
 const SECONDS_PER_CARD = 14;
 
 type Slot = { index: number; real: boolean };
 
 /**
- * The plane's columns. Every column holds all the testimonials in the same cyclic
- * order, each starting further along, so all columns are exactly as tall. Each
- * testimonial is real (in the accessibility tree) once: in the first tile, in column
- * `floor(i × COLUMNS / count)`, which starts at the first testimonial it owns, so the
+ * The plane's columns. The testimonials are dealt to the five columns in the CMS
+ * order, a few each: column `c` runs from testimonial `ceil(c × count / COLUMNS)`
+ * for `run` cards (wrapping round), and loops through them on its own, so each
+ * column only holds its own few. Each testimonial is real (in the accessibility
+ * tree) once: in the first tile, in column `floor(i × COLUMNS / count)`, so the
  * real ones read in the CMS order. Everything else is a copy.
  */
 const planColumns = (count: number) => {
-  const run = count * Math.ceil(MIN_RUN / count);
+  const run = Math.max(Math.ceil(count / COLUMNS), Math.min(count, MIN_RUN));
   return Array.from({ length: COLUMNS * 2 }, (_, column) => {
     const tileColumn = column % COLUMNS;
     const start = Math.ceil((tileColumn * count) / COLUMNS) % count;
@@ -40,13 +41,12 @@ const planColumns = (count: number) => {
         index,
         real:
           column < COLUMNS &&
-          position < count &&
           Math.floor((index * COLUMNS) / count) === tileColumn,
       };
     });
     const tail = Array.from(
       { length: TAIL },
-      (_, position) => (start + position) % count,
+      (_, position) => slots[position % run].index,
     );
     return { tileColumn, slots, tail };
   });
@@ -117,9 +117,10 @@ const Copy = ({
 
 /**
  * `wall`: a window across the panel onto a plane of white cards in staggered columns
- * that drifts slowly on both axes, in a seamless loop. Pointer or focus pauses it and
- * grows the card under it; click and drag moves it around. Still under reduced motion,
- * where dragging still moves it.
+ * that drifts slowly on both axes, in a seamless loop: the plane sideways, each column
+ * upwards through its own few cards. Pointer or focus pauses it and grows the card
+ * under it; click and drag moves it around. Still under reduced motion, where dragging
+ * still moves it.
  */
 const ReviewWall = ({
   reviews,
@@ -129,7 +130,6 @@ const ReviewWall = ({
   locale: string;
 }) => {
   const columns = planColumns(reviews.length);
-  const run = columns[0].slots.length;
 
   return (
     <WallWindow
@@ -138,15 +138,7 @@ const ReviewWall = ({
     >
       <div className={styles.mask}>
         <div className={styles.driftX} data-drift="x">
-          <div
-            className={styles.driftY}
-            data-drift="y"
-            style={
-              {
-                '--wall-y-duration': `${run * SECONDS_PER_CARD}s`,
-              } as CSSProperties
-            }
-          >
+          <div className={styles.plane}>
             {columns.map(({ tileColumn, slots, tail }, column) => (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: a fixed layout of columns
@@ -157,30 +149,40 @@ const ReviewWall = ({
                   ? { 'aria-hidden': true, inert: true }
                   : {})}
               >
-                {slots.map(({ index, real }, position) =>
-                  real ? (
-                    <div key={reviews[index].id} className={styles.slot}>
-                      <WallCard review={reviews[index]} locale={locale} />
-                    </div>
-                  ) : (
-                    <Copy
-                      // biome-ignore lint/suspicious/noArrayIndexKey: copies repeat the same review
-                      key={position}
-                      review={reviews[index]}
-                      locale={locale}
-                    />
-                  ),
-                )}
-                <div className={styles.tail} aria-hidden="true" inert>
-                  {tail.map((index, position) => (
-                    <div
-                      // biome-ignore lint/suspicious/noArrayIndexKey: copies repeat the same review
-                      key={position}
-                      className={styles.slot}
-                    >
-                      <WallCard review={reviews[index]} locale={locale} />
-                    </div>
-                  ))}
+                <div
+                  className={styles.driftY}
+                  data-drift="y"
+                  style={
+                    {
+                      '--wall-y-duration': `${slots.length * SECONDS_PER_CARD}s`,
+                    } as CSSProperties
+                  }
+                >
+                  {slots.map(({ index, real }, position) =>
+                    real ? (
+                      <div key={reviews[index].id} className={styles.slot}>
+                        <WallCard review={reviews[index]} locale={locale} />
+                      </div>
+                    ) : (
+                      <Copy
+                        // biome-ignore lint/suspicious/noArrayIndexKey: copies repeat the same review
+                        key={position}
+                        review={reviews[index]}
+                        locale={locale}
+                      />
+                    ),
+                  )}
+                  <div className={styles.tail} aria-hidden="true" inert>
+                    {tail.map((index, position) => (
+                      <div
+                        // biome-ignore lint/suspicious/noArrayIndexKey: copies repeat the same review
+                        key={position}
+                        className={styles.slot}
+                      >
+                        <WallCard review={reviews[index]} locale={locale} />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
