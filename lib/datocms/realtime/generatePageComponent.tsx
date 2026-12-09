@@ -48,13 +48,13 @@ export function generatePageComponent<
       options.buildVariables,
     );
 
-    // Fills the request store first, whatever order React renders the layouts and the page in
-    await primeUiStrings(pageProps.params.locale, includeDrafts);
-
-    const data = await executeQuery(options.query, {
-      variables,
-      includeDrafts,
-    });
+    // The interface texts and the content side by side, one round trip instead of
+    // two. Both are in before anything renders, so the request store is filled
+    // whatever order React renders the layouts and the page in
+    const [, data] = await Promise.all([
+      primeUiStrings(pageProps.params.locale, includeDrafts),
+      executeQuery(options.query, { variables, includeDrafts }),
+    ]);
 
     const { realtimeComponent: RealTime, contentComponent: Content } = options;
     const apiToken = includeDrafts ? await getApiToken() : undefined;
