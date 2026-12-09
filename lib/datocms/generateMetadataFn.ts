@@ -37,12 +37,11 @@ export function generateMetadataFn<
       options.buildVariables,
     );
 
-    await primeUiStrings(pageProps.params.locale, includeDrafts);
-
-    const data = await executeQuery(options.query, {
-      variables,
-      includeDrafts,
-    });
+    // Side by side, as the page does (generatePageComponent)
+    const [, data] = await Promise.all([
+      primeUiStrings(pageProps.params.locale, includeDrafts),
+      executeQuery(options.query, { variables, includeDrafts }),
+    ]);
     const tags = options.pickSeoMetaTags(data);
 
     return tags ? toNextMetadata(tags) : {};
