@@ -53,6 +53,7 @@
     animation-direction: reverse;
   }
 
+  /* Off screen it is paused too (.loop, styles/motion.css) */
   .rows:hover .track {
     animation-play-state: paused;
   }
