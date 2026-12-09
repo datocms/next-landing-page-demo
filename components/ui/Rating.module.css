@@ -1,0 +1,32 @@
+/* A row of stars drawn as one box: a star (16-unit artboard) repeated as a mask, 15px
+   stars 2px apart, and a hard two-colour fill behind it that splits after the last
+   filled star. --filled and --max are set inline (Rating.tsx). One element instead of a
+   row of SVGs: the review wall repeats it on every card */
+.stars {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--max) * 17px - 2px);
+  height: 15px;
+  background: linear-gradient(
+    to right,
+    var(--star-on) calc(var(--filled) * 17px - 1px),
+    var(--star-off) 0
+  );
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6l1.9 3.96 4.35.58-3.18 3.03.8 4.31L8 11.38l-3.87 2.1.8-4.31L1.75 6.14l4.35-.58z'/%3E%3C/svg%3E")
+    0 0 / 15px 15px space no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6l1.9 3.96 4.35.58-3.18 3.03.8 4.31L8 11.38l-3.87 2.1.8-4.31L1.75 6.14l4.35-.58z'/%3E%3C/svg%3E")
+    0 0 / 15px 15px space no-repeat;
+}
+
+.default {
+  --star-on: var(--color-star);
+  --star-off: var(--color-line);
+}
+
+/* White stars, for an accent or navy fill */
+.light {
+  --star-on: var(--color-on-accent);
+  --star-off: color-mix(in oklab, var(--color-on-accent) 30%, transparent);
+}

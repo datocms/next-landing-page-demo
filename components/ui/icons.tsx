@@ -66,16 +66,6 @@ export const PlayIcon = (props: Props) => (
   </svg>
 );
 
-/** One star of a rating */
-export const StarIcon = (props: Props) => (
-  <svg aria-hidden="true" {...base} {...props}>
-    <path
-      d="M8 1.6l1.9 3.96 4.35.58-3.18 3.03.8 4.31L8 11.38l-3.87 2.1.8-4.31L1.75 6.14l4.35-.58z"
-      fill="currentColor"
-    />
-  </svg>
-);
-
 /** After a "next step" link ("Read the post"), never on a button */
 export const ArrowRightIcon = (props: Props) => (
   <svg aria-hidden="true" {...base} {...props}>

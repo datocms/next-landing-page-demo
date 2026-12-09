@@ -1,6 +1,7 @@
+import type { CSSProperties } from 'react';
 import { uiString } from '@/lib/i18n/uiStrings';
 import { cn } from '@/utils/cn';
-import { StarIcon } from './icons';
+import styles from './Rating.module.css';
 
 type Props = {
   /** The rating; fractions round to the nearest whole */
@@ -15,7 +16,10 @@ type Props = {
   className?: string;
 };
 
-/** A rating as a row of stars, with the value in words for screen readers ("5 out of 5") */
+/**
+ * A rating as a row of stars (one element, Rating.module.css), with the value in
+ * words for screen readers ("5 out of 5")
+ */
 const Rating = ({
   value,
   max = 5,
@@ -29,24 +33,13 @@ const Rating = ({
   return (
     <span
       data-datocms-content-link-url={editUrl}
-      className={cn('inline-flex items-center gap-[2px]', className)}
+      className={cn(
+        styles.stars,
+        tone === 'light' ? styles.light : styles.default,
+        className,
+      )}
+      style={{ '--filled': filled, '--max': max } as CSSProperties}
     >
-      {Array.from({ length: max }, (_, index) => (
-        <StarIcon
-          // biome-ignore lint/suspicious/noArrayIndexKey: a fixed row of identical stars
-          key={index}
-          className={cn(
-            'size-[15px]',
-            tone === 'light'
-              ? index < filled
-                ? 'text-on-accent'
-                : 'text-on-accent/30'
-              : index < filled
-                ? 'text-star'
-                : 'text-line',
-          )}
-        />
-      ))}
       <span className="sr-only">
         {uiString(locale, 'ratingOutOf', { value: filled, max })}
       </span>
