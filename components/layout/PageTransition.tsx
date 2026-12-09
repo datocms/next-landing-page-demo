@@ -31,6 +31,9 @@ import {
  * post's cover, a release's tile, a member's portrait) and the one at the top
  * of the page it links to share a name for that one navigation (the intent's
  * `share`: the deeper page's path), so the browser morphs one into the other.
+ * The picture arriving is often still loading (the post's cover is a larger
+ * file than its card's): until it is in, it shows the picture that left, which
+ * is, so the morph never passes through the blurred placeholder.
  *
  * Back and Forward replay the navigation that made the history entry: mirrored
  * when going back over it (posts page 2 to 1 comes in from the left, a post's
@@ -377,6 +380,8 @@ const arrive = () => {
 /** Back to the plain fade once the new page is in, so a navigation started elsewhere (router.push) never inherits a direction */
 const settle = () => {
   shownPath = window.location.pathname;
+  // Taken by the shared element of the new page, or none matched
+  leaving = null;
   const { id } = intent;
   if (id === 0) return;
   const reset = () => {
@@ -487,6 +492,102 @@ const firstElementOf = (fragment: ObservableFragment | null) => {
   return first as HTMLElement | null;
 };
 
+/** The picture a shared element left with: the one arriving shows it until its own is in */
+type Leaving = {
+  path: string;
+  element: HTMLElement;
+  src: string;
+  position: string;
+};
+let leaving: Leaving | null = null;
+
+/** The picture of a shared element (its blurred placeholder aside) */
+const pictureOf = (element: HTMLElement) =>
+  element.querySelector<HTMLImageElement>('img:not([aria-hidden])');
+
+/** Loaded and fully faded in */
+const isShown = (img: HTMLImageElement | null): img is HTMLImageElement =>
+  !!img &&
+  img.complete &&
+  img.naturalWidth > 0 &&
+  getComputedStyle(img).opacity === '1';
+
+/**
+ * A shared element taking its name: on the page being left it notes its
+ * picture; on the page arriving, if its own picture is not in yet, it shows the
+ * one noted (already loaded, so drawn at once) until it is
+ */
+function handOver(element: HTMLElement, path: string) {
+  const picture = pictureOf(element);
+  const from = leaving;
+  if (
+    from &&
+    from.path === path &&
+    from.element !== element &&
+    !from.element.isConnected
+  ) {
+    leaving = null;
+    if (!isShown(picture)) showUntilLoaded(element, from);
+    return;
+  }
+  if (isShown(picture)) {
+    leaving = {
+      path,
+      element,
+      src: picture.currentSrc || picture.src,
+      position: getComputedStyle(picture).objectPosition,
+    };
+  }
+}
+
+/**
+ * The picture that left drawn behind the element's own, in the same crop (every
+ * shared picture covers its frame), while that one loads: the blurred
+ * placeholders on top of it are hidden meanwhile. Undone once the own picture
+ * is in (react-datocms's fade included), or after 6s
+ */
+function showUntilLoaded(element: HTMLElement, from: Leaving) {
+  const own = pictureOf(element);
+  const { style } = element;
+  style.backgroundImage = `url("${from.src.replace(/"/g, '%22')}")`;
+  style.backgroundSize = 'cover';
+  style.backgroundRepeat = 'no-repeat';
+  style.backgroundPosition = own
+    ? getComputedStyle(own).objectPosition
+    : from.position;
+  // react-datocms's Image draws its placeholder as a separate image; RSCImage as its own background
+  const placeholders = [
+    ...element.querySelectorAll<HTMLElement>('img[aria-hidden]'),
+  ];
+  for (const placeholder of placeholders)
+    placeholder.style.visibility = 'hidden';
+  const ownBackground = own?.style.backgroundImage;
+  if (own && ownBackground) own.style.backgroundImage = 'none';
+
+  const since = performance.now();
+  const check = () => {
+    if (
+      element.isConnected &&
+      !isShown(pictureOf(element)) &&
+      performance.now() - since < 6000
+    ) {
+      window.setTimeout(check, 100);
+      return;
+    }
+    for (const property of [
+      'background-image',
+      'background-size',
+      'background-repeat',
+      'background-position',
+    ])
+      style.removeProperty(property);
+    for (const placeholder of placeholders)
+      placeholder.style.removeProperty('visibility');
+    if (own && ownBackground) own.style.backgroundImage = ownBackground;
+  };
+  window.setTimeout(check, 100);
+}
+
 /**
  * The same thing on two pages: on a listing, the link to a page (a card's
  * cover); on that page, the same thing at its top (the post's cover). Both get
@@ -513,6 +614,7 @@ export const SharedElement = ({ kind, href, children }: SharedElementProps) => {
     if (!element) return;
     element.style.setProperty('view-transition-name', sharedName(kind, path));
     element.style.setProperty('view-transition-class', SHARE_CLASS[kind]);
+    handOver(element, path);
     return () => {
       element.style.removeProperty('view-transition-name');
       element.style.removeProperty('view-transition-class');

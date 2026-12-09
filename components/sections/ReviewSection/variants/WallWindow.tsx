@@ -50,8 +50,8 @@ const clampSpeed = (speed: number) =>
  * The wall's window: focusable (focus pauses the drift, so keyboard users can stop
  * it), and marked `data-paused` while it is off screen or the tab is hidden, which
  * pauses the CSS animation. Click and drag (or swipe sideways) moves the plane: the
- * drag scrubs the two drift animations (`data-drift`), and a quick release lets it
- * glide to a stop. `data-dragging` holds the drift while the hand moves it.
+ * drag scrubs the drift animations (`data-drift`: the plane's sideways one, each
+ * column's upward one), and a quick release lets it glide to a stop. `data-dragging` holds the drift while the hand moves it.
  */
 const WallWindow = ({ className, label, children }: Props) => {
   const ref = useRef<HTMLElement>(null);
@@ -85,10 +85,13 @@ const WallWindow = ({ className, label, children }: Props) => {
 
     const move = (dx: number, dy: number) => {
       const planeX = node.querySelector<HTMLElement>('[data-drift="x"]');
-      const planeY = node.querySelector<HTMLElement>('[data-drift="y"]');
       // The horizontal layer holds two tiles side by side: one loop is half its width
       shift(planeX, 'x', (planeX?.offsetWidth ?? 0) / 2, dx);
-      shift(planeY, 'y', planeY?.offsetHeight ?? 0, dy);
+      // Every column loops on its own, over its own height: each moves by the same distance
+      for (const column of node.querySelectorAll<HTMLElement>(
+        '[data-drift="y"]',
+      ))
+        shift(column, 'y', column.offsetHeight, dy);
     };
     const release = () => node.removeAttribute('data-dragging');
 

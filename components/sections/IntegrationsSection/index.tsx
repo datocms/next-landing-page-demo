@@ -112,7 +112,8 @@ const IntegrationsSection = ({ fragment }: Props) => {
                   className={styles.row}
                 >
                   <div
-                    className={styles.track}
+                    // loop: paused while off screen (MotionObserver)
+                    className={cn(styles.track, 'loop')}
                     style={
                       {
                         '--duration': `${perHalf * SECONDS_PER_PILL}s`,

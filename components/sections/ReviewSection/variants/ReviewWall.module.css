@@ -2,10 +2,11 @@
 
    The plane is two identical tiles side by side (2 × 5 columns), so moving it left by
    half its width (-50% of its own box) brings it back to the start. Vertically each
-   column holds the same run of cards (the same testimonials, rotated), so all columns are
-   exactly one run tall: that run is the plane's box, and moving up by its height (-100%)
-   loops too. The cards that fill the window past the run's end hang below it (`.tail`).
-   The two axes are two nested animations, so each keeps its own calm speed. */
+   column loops on its own through its run of a few cards: moving up by the run's height
+   (-100% of its box) brings it back, and the cards that fill the window past the run's
+   end hang below it (`.tail`). A column's duration follows its card count, so the columns
+   drift at nearly the same calm speed; a column and its copy in the other tile stay
+   exactly together. */
 
 .window {
   --card-w: 264px;
@@ -67,11 +68,16 @@
   animation: wall-x var(--wall-x-duration, 80s) linear infinite;
 }
 
-/* Vertical drift: this box is one run of cards tall */
-.driftY {
+/* The columns side by side */
+.plane {
   display: flex;
   align-items: flex-start;
-  animation: wall-y var(--wall-y-duration, 84s) linear infinite;
+}
+
+/* Vertical drift, one per column: this box is one run of cards tall */
+.driftY {
+  position: relative;
+  animation: wall-y var(--wall-y-duration, 56s) linear infinite;
 }
 
 .window[data-dragging] {
