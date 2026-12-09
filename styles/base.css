@@ -22,6 +22,14 @@
       scroll-behavior: smooth;
     }
   }
+  /* Framed by DatoCMS (Visual Editing, the preview sidebar): the page scrolls without a
+     scrollbar of its own, the editor around it draws the edges (components/layout/FramedMark.tsx) */
+  html[data-framed] {
+    scrollbar-width: none;
+  }
+  html[data-framed]::-webkit-scrollbar {
+    display: none;
+  }
   body {
     background-color: var(--color-surface);
     color: var(--color-fg);

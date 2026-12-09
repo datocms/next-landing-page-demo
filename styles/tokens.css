@@ -31,11 +31,15 @@
     /* The accent as a deep, half-transparent shadow colour */
     --glow: oklch(from var(--accent) 0.4 0.2 h / 0.5);
 
-    /* Page: the container holds 1136px of content between two gutters. The full-width
-       rounded panels (hero, tinted bands, closing panel) stop --inset short of the viewport */
+    /* Page: the container holds 1136px of content between two gutters. From 1024px the
+       full-width panels (hero, tinted bands, closing panel) stop --inset short of the
+       viewport and round their corners (--panel-radius). Below 1024px they run edge to
+       edge with square corners: an inset frame there only doubles the edge of the
+       window, or of the DatoCMS preview that frames the page */
     --page-max: 1136px;
     --gutter: 20px;
-    --inset: 8px;
+    --inset: 0px;
+    --panel-radius: 0px;
     --grid-gap: 16px;
     /* From the viewport edge to the content edge: what a full-bleed child has to cross */
     --page-edge: max(var(--gutter), calc((100vw - var(--page-max)) / 2));
@@ -64,9 +68,17 @@
     :root {
       --gutter: 40px;
       --inset: 12px;
+      --panel-radius: var(--radius-frame);
       --page-top: 5rem;
       --grid-gap: 32px;
       --header-h: 88px;
     }
+  }
+  /* Framed by DatoCMS (Visual Editing, the preview sidebar): the panels run edge to edge
+     at every width, as the editor's frame already draws the edge
+     (components/layout/FramedMark.tsx). Outranks the :root rules above */
+  html[data-framed] {
+    --inset: 0px;
+    --panel-radius: 0px;
   }
 }
