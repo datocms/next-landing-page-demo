@@ -15,6 +15,10 @@
    docs-sidebar: reserved for the docs sidebar, should it ever sit inside a page. */
 ::view-transition {
   pointer-events: none;
+  /* What shows through while the pages crossfade: the page's own surface. Framed by
+     DatoCMS (Visual Editing, the preview sidebar), what is behind the page is the
+     editor's dark frame, so the page would dim for a moment at every change */
+  background-color: var(--color-surface);
 }
 ::view-transition-group(site-strip),
 ::view-transition-group(site-header),
