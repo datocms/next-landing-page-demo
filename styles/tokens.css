@@ -74,4 +74,11 @@
       --header-h: 88px;
     }
   }
+  /* Framed by DatoCMS (Visual Editing, the preview sidebar): the panels run edge to edge
+     at every width, as the editor's frame already draws the edge
+     (components/layout/FramedMark.tsx). Outranks the :root rules above */
+  html[data-framed] {
+    --inset: 0px;
+    --panel-radius: 0px;
+  }
 }

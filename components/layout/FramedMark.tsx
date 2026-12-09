@@ -8,7 +8,8 @@ const MARK_FRAMED =
  * In DatoCMS the site is shown inside a frame: the Visual Editing tab and the
  * preview sidebar. There the editor already draws the edges, so the page drops
  * its own scrollbar and floating Draft Mode button (styles/base.css), which
- * would otherwise add a second track and border beside the editor's.
+ * would otherwise add a second track and border beside the editor's, and its
+ * full-width panels run edge to edge at every width (styles/tokens.css).
  *
  * An inline script, so the mark is on <html> before the first paint (<html>
  * carries suppressHydrationWarning). As the Next.js guide on preventing a
