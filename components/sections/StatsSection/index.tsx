@@ -19,14 +19,14 @@ const TONES: Tone[] = ['accent', 'pale', 'tint', 'ink'];
 
 const FILL: Record<Tone, string> = {
   accent: 'bg-accent text-on-accent',
-  ink: 'bg-ink text-surface',
+  ink: 'bg-ink text-on-ink',
   pale: 'bg-subtle text-fg',
   tint: 'bg-tint text-fg',
 };
 
 const LABEL: Record<Tone, string> = {
   accent: 'text-on-accent/90',
-  ink: 'text-surface/70',
+  ink: 'text-on-ink/70',
   pale: 'text-fg-muted',
   tint: 'text-fg-muted',
 };
@@ -34,7 +34,7 @@ const LABEL: Record<Tone, string> = {
 // The icon sits on a small chip: translucent white on the two strong fills, white on the pale ones
 const CHIP: Record<Tone, string> = {
   accent: 'bg-[rgb(255_255_255/0.16)] text-on-accent',
-  ink: 'bg-[rgb(255_255_255/0.1)] text-surface',
+  ink: 'bg-[rgb(255_255_255/0.1)] text-on-ink',
   pale: 'bg-surface text-accent',
   tint: 'bg-surface text-accent',
 };

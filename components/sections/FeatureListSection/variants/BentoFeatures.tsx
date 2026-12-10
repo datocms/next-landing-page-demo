@@ -19,7 +19,7 @@ const TONES: Tone[] = ['accent', 'pale', 'tint', 'ink', 'pale', 'tint'];
 
 const FILL: Record<Tone, string> = {
   accent: 'bg-accent text-on-accent',
-  ink: 'bg-ink text-surface',
+  ink: 'bg-ink text-on-ink',
   pale: 'bg-subtle',
   tint: 'bg-tint',
 };
@@ -27,7 +27,7 @@ const FILL: Record<Tone, string> = {
 // A tile without a product card leads with its icon on a chip, inside faint rings
 const ICON_CHIP: Record<Tone, string> = {
   accent: 'bg-[rgb(255_255_255/0.16)] text-on-accent',
-  ink: 'bg-[rgb(255_255_255/0.1)] text-surface',
+  ink: 'bg-[rgb(255_255_255/0.1)] text-on-ink',
   pale: 'bg-surface text-accent',
   tint: 'bg-surface text-accent',
 };
@@ -41,7 +41,7 @@ const RING: Record<Tone, string> = {
 
 const TEXT: Record<Tone, string> = {
   accent: 'text-on-accent/90',
-  ink: 'text-surface/70',
+  ink: 'text-on-ink/70',
   pale: 'text-fg-muted',
   tint: 'text-fg-muted',
 };

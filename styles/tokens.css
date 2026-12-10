@@ -30,6 +30,11 @@
     --accent-deep: oklch(from var(--accent) min(l, 0.52) c h);
     /* The accent as a deep, half-transparent shadow colour */
     --glow: oklch(from var(--accent) 0.4 0.2 h / 0.5);
+    /* The accent as a pale tint that reads on the navy panels (strings in code blocks):
+       the same in both modes, as the panels stay dark */
+    --accent-on-ink: oklch(from var(--accent) 0.82 min(calc(c * 0.6), 0.1) h);
+    /* The navy panel's lighter top (panel-ink eases from it into --color-ink) */
+    --ink-top: #0f1546;
 
     /* Page: the container holds 1136px of content between two gutters. From 1024px the
        full-width panels (hero, tinted bands, closing panel) stop --inset short of the
@@ -50,9 +55,48 @@
     /* From the header to the first thing on a page that opens with plain content */
     --page-top: 3.5rem;
 
-    /* Focus ring: the accent as text, around a halo of the surface */
+    /* Focus ring: the accent as text, around a halo of the page */
     --focus-ring: var(--accent-ink);
-    --focus-halo: var(--color-surface);
+    --focus-halo: var(--color-page);
+  }
+
+  /* Dark mode follows the visitor's system setting. The page takes #17161b, the colour of
+     the DatoCMS interface that frames the preview, so the site reads as part of it; every
+     neutral shares its faint violet cast (hue 295). Cards sit one step above the page,
+     tiles and tinted panels a step above them, and the navy panels sink below it. The
+     roles keep their names, so components need no dark variants of their own */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #17161b;
+      --color-surface: oklch(0.228 0.011 295);
+      --color-fg: oklch(0.965 0.004 295);
+      --color-fg-muted: oklch(0.74 0.014 295);
+      --color-fg-faint: oklch(0.56 0.014 295);
+      --color-ink: oklch(0.165 0.01 295);
+      --color-line: oklch(0.3 0.012 295);
+      --color-line-strong: oklch(0.36 0.013 295);
+      --color-success: oklch(0.78 0.15 155);
+      --color-success-soft: oklch(0.3 0.05 155);
+      --color-danger: oklch(0.7 0.19 25);
+      --ink-top: oklch(0.19 0.012 295);
+
+      /* Shadows fall in black; what floats gets a faint light edge instead of a dark one */
+      --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+      --shadow-soft: 0 30px 50px -40px rgb(0 0 0 / 0.9);
+      --shadow-float:
+        0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 70px -30px rgb(0 0 0 / 0.75);
+
+      /* The accent as text and as tints, mirrored: light enough to read on the dark
+         surfaces, and tints dark enough to carry light text */
+      --accent-ink: oklch(from var(--accent) max(l, 0.76) min(c, 0.16) h);
+      --accent-soft: oklch(from var(--accent) 0.32 min(calc(c * 0.5), 0.09) h);
+      --accent-line: oklch(from var(--accent) 0.48 min(calc(c * 0.6), 0.12) h);
+      --accent-edge: oklch(from var(--accent) max(l, 0.62) c h);
+      /* Tiles and tinted panels: near-neutral, leaning from the accent towards the frame's violet */
+      --pale: oklch(from var(--accent) 0.252 0.014 calc(h + 20));
+      --ice: oklch(from var(--accent) 0.272 0.03 calc(h + 10));
+      --glow: oklch(from var(--accent) 0.45 0.2 h / 0.55);
+    }
   }
   @media (width >= 40rem) {
     :root {

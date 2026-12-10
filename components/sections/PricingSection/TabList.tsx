@@ -76,7 +76,7 @@ const TabList = ({ label, idPrefix, tabs, panels, initial }: Props) => {
               className={cn(
                 'group/tab flex min-h-24 cursor-pointer flex-col items-start justify-between gap-3 rounded-card p-4 text-left transition-colors duration-200 sm:min-h-28 sm:p-6',
                 isSelected
-                  ? 'on-ink bg-ink text-surface'
+                  ? 'on-ink bg-ink text-on-ink'
                   : 'bg-subtle text-fg hover:bg-tint',
               )}
             >
@@ -96,7 +96,7 @@ const TabList = ({ label, idPrefix, tabs, panels, initial }: Props) => {
           hidden={i !== selected}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: a tab panel takes focus after its tab (ARIA pattern)
           tabIndex={0}
-          className="on-ink relative isolate overflow-hidden rounded-card bg-ink text-surface focus-visible:outline-offset-2"
+          className="on-ink relative isolate overflow-hidden rounded-card bg-ink text-on-ink focus-visible:outline-offset-2"
         >
           {/* The mosaic hero's navy tile shape: an accent quarter circle
               growing out of the bottom-right corner */}

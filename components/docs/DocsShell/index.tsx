@@ -91,7 +91,7 @@ const DocsShell = ({
   return (
     <DocsTreeContext value={pages}>
       {/* Below 1024px: the way into the topic tree, pinned under the site header */}
-      <div className="sticky top-(--header-h) z-40 border-line border-b bg-surface lg:hidden">
+      <div className="sticky top-(--header-h) z-40 border-line border-b bg-page lg:hidden">
         <div className="container-page flex h-12 items-center">
           <button
             ref={menuButtonRef}

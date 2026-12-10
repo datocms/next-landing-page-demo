@@ -7,9 +7,10 @@ type Size = 'lg' | 'md' | 'sm';
 
 type Common = {
   /**
-   * primary: the accent fill, the main action of a view. secondary: white with a
-   * hairline border. ink: navy, for a strong action that is not the main one.
-   * On a navy panel: light (white, the main action) and ghost (translucent)
+   * primary: the accent fill, the main action of a view. secondary: the surface with a
+   * hairline border. ink: navy (white in dark mode), for a strong action that is not the
+   * main one. On a navy panel or an accent fill: light (white in both modes, the main
+   * action) and ghost (translucent)
    */
   variant?: Variant;
   /** md is 44px tall, lg 50px (hero and closing call to action), sm 36px (dense chrome) */
@@ -38,9 +39,10 @@ const VARIANT: Record<Variant, string> = {
   primary:
     'button-depth border-transparent bg-accent text-on-accent hover:bg-accent-hover',
   secondary: 'border-line bg-surface text-fg hover:border-line-strong',
-  ink: 'border-transparent bg-ink text-surface hover:bg-[#1b2154]',
-  light: 'border-transparent bg-surface text-fg hover:bg-tint',
-  ghost: 'border-surface/25 bg-surface/10 text-surface hover:bg-surface/[0.16]',
+  ink: 'border-transparent bg-ink text-on-ink hover:bg-[#1b2154] dark:bg-fg dark:text-page dark:hover:bg-fg/85',
+  light:
+    'border-transparent bg-on-ink text-ink hover:bg-tint dark:hover:bg-on-ink/85',
+  ghost: 'border-on-ink/25 bg-on-ink/10 text-on-ink hover:bg-on-ink/[0.16]',
 };
 
 const SIZE: Record<Size, string> = {

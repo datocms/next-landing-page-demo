@@ -70,8 +70,8 @@ const HeroStage = ({
       className,
     )}
   >
-    <span className="breathe loop absolute top-1/2 left-1/2 size-[560px] -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.75)] [--loop-scale:1.035] [--loop-time:26s]" />
-    <span className="breathe loop absolute top-1/2 left-1/2 size-[840px] -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.5)] [--loop-delay:-13s] [--loop-scale:0.975] [--loop-time:38s]" />
+    <span className="breathe loop absolute top-1/2 left-1/2 size-[560px] -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.75)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] [--loop-scale:1.035] [--loop-time:26s]" />
+    <span className="breathe loop absolute top-1/2 left-1/2 size-[840px] -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.5)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] [--loop-delay:-13s] [--loop-scale:0.975] [--loop-time:38s]" />
 
     <div
       className={cn(

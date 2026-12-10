@@ -83,13 +83,13 @@ const CodeBlock = ({
   return (
     <div
       className={cn(
-        'code-block not-prose on-ink my-8 overflow-hidden bg-ink text-surface',
+        'code-block not-prose on-ink my-8 overflow-hidden bg-ink text-on-ink',
         docs ? 'rounded-[20px]' : 'rounded-tile',
       )}
     >
       <div
         className={cn(
-          'flex items-center justify-between gap-3 border-surface/10 border-b',
+          'flex items-center justify-between gap-3 border-on-ink/10 border-b',
           docs
             ? 'h-12 ps-4 pe-2 pointer-coarse:h-14'
             : 'h-10 ps-5 pe-1.5 pointer-coarse:h-12',
@@ -99,8 +99,8 @@ const CodeBlock = ({
           <span
             className={cn(
               docs
-                ? 'inline-flex h-6 items-center rounded-chip bg-surface/8 px-2.5 font-mono text-[0.75rem] text-surface/75'
-                : 'text-ui text-surface/60',
+                ? 'inline-flex h-6 items-center rounded-chip bg-on-ink/8 px-2.5 font-mono text-[0.75rem] text-on-ink/75'
+                : 'text-ui text-on-ink/60',
             )}
           >
             {language}
@@ -128,7 +128,7 @@ const CodeBlock = ({
             : undefined,
         })}
         className={cn(
-          'm-0 overflow-x-auto overscroll-x-contain font-mono leading-[1.7] text-surface/90 focus-visible:-outline-offset-2',
+          'm-0 overflow-x-auto overscroll-x-contain font-mono leading-[1.7] text-on-ink/90 focus-visible:-outline-offset-2',
           docs ? 'px-5 py-5 text-[0.875rem]' : 'px-5 py-4 text-small',
         )}
         codeTagProps={{ className: 'block min-w-max' }}

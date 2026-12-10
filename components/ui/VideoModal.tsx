@@ -86,7 +86,7 @@ const VideoModal = ({
     >
       <div className="relative grid size-full place-items-center px-(--gutter) py-16">
         {/* An ink scrim: the one moment the page goes dark, while a video plays */}
-        <div aria-hidden="true" className="absolute inset-0 bg-fg/85" />
+        <div aria-hidden="true" className="absolute inset-0 bg-ink/85" />
 
         <div
           data-video-modal-content
@@ -97,12 +97,12 @@ const VideoModal = ({
             type="button"
             onClick={onClose}
             aria-label={uiString(locale, 'closeVideo')}
-            className="absolute -top-12 right-0 grid size-10 place-items-center rounded-control text-surface transition-colors duration-100 hover:bg-surface/20"
+            className="absolute -top-12 right-0 grid size-10 place-items-center rounded-control text-on-ink transition-colors duration-100 hover:bg-on-ink/20"
           >
             <CloseIcon className="size-5" />
           </button>
 
-          <div className="aspect-video overflow-hidden rounded-media bg-fg">
+          <div className="aspect-video overflow-hidden rounded-media bg-ink">
             {playerMounted && (
               <iframe
                 src={embedUrl(provider, videoId)}

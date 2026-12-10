@@ -39,7 +39,7 @@ const QuoteTile = ({
       className={cn(
         'flex flex-col rounded-card p-6 sm:p-8',
         large && 'lg:p-12',
-        fill === 'ink' && 'on-ink bg-ink text-surface',
+        fill === 'ink' && 'on-ink bg-ink text-on-ink',
         fill === 'tint' && 'bg-tint text-fg',
         fill === 'subtle' && 'bg-subtle text-fg',
         className,
@@ -70,7 +70,7 @@ const QuoteTile = ({
             <div className="leading-[1.35]">
               <p className="font-semibold text-[0.90625rem]">{name}</p>
               {role && (
-                <p className="text-[0.84375rem] text-surface/70">{role}</p>
+                <p className="text-[0.84375rem] text-on-ink/70">{role}</p>
               )}
             </div>
           ) : (
@@ -137,8 +137,9 @@ const ReviewSpotlight = ({
                 focal ? `${focal.x * 100}% ${focal.y * 100}%` : undefined
               }
               sizes="(min-width: 1024px) 240px, 70vw"
-              // A white studio backdrop takes the tile's tint, so the arch shows
-              className="mix-blend-multiply"
+              // A white studio backdrop takes the tile's tint, so the arch shows (in dark mode
+              // multiplying would sink the photo into the tile, so it shows as shot)
+              className="mix-blend-multiply dark:mix-blend-normal"
             />
           )}
         </div>

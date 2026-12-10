@@ -5,9 +5,12 @@
    utilities of their own in utilities.css. */
 
 @theme static {
-  /* Colour: token names are roles. Transparent, current and inherit stay available */
+  /* Colour: token names are roles. Transparent, current and inherit stay available.
+     These are the light values; styles/tokens.css redefines them for a dark system theme */
   --color-*: initial;
-  --color-surface: #fff; /* the page, cards */
+  --color-page: #fff; /* the page itself, and what must match it (full-screen sheets, cut-outs) */
+  --color-surface: #fff; /* cards and controls (the page's colour in light mode, a step above it in dark) */
+  --color-on-ink: #fff; /* text and hairlines on the navy panels and the accent fills, in both modes */
   --color-fg: #090e34; /* text: the navy of the logo */
   --color-fg-muted: #565b78; /* secondary text: AA on surface, subtle and tint */
   --color-fg-faint: #9296ad; /* placeholders, disabled, decorative marks */

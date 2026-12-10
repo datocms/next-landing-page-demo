@@ -66,7 +66,7 @@ const ChangelogSection = ({ fragment, globalPageProps }: Props) => {
                     href={changelogUrl(globalPageProps, latest.slug)}
                     style={{ '--delay': '80ms' } as CSSProperties}
                     className={cn(
-                      'group relative grid overflow-hidden rounded-card bg-ink p-7 text-surface sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-x-14 lg:p-12',
+                      'group relative grid overflow-hidden rounded-card bg-ink p-7 text-on-ink sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)] lg:gap-x-14 lg:p-12',
                       motion.enter,
                     )}
                   >
@@ -84,7 +84,7 @@ const ChangelogSection = ({ fragment, globalPageProps }: Props) => {
                             latest.versionName,
                             'time_of_release',
                           )}
-                          className="text-small text-surface/70 tabular-nums"
+                          className="text-small text-on-ink/70 tabular-nums"
                         >
                           {latest.date.label}
                         </time>
@@ -93,7 +93,7 @@ const ChangelogSection = ({ fragment, globalPageProps }: Props) => {
                     <RowHeading className="relative mt-12 sm:mt-16 lg:self-end">
                       <VersionName
                         name={latest.versionName}
-                        labelClassName="mb-3 text-surface/70"
+                        labelClassName="mb-3 text-on-ink/70"
                         numberClassName="text-[clamp(4.5rem,13vw,9rem)]"
                         plainClassName="text-h1"
                       />
@@ -106,7 +106,7 @@ const ChangelogSection = ({ fragment, globalPageProps }: Props) => {
                             'content.{locale}',
                             locale,
                           )}
-                          className="line-clamp-6 text-lead text-surface/80"
+                          className="line-clamp-6 text-lead text-on-ink/80"
                         >
                           {latest.summary}
                         </span>
@@ -162,7 +162,7 @@ const ChangelogSection = ({ fragment, globalPageProps }: Props) => {
                     )}
                     <span
                       className={cn(
-                        'absolute top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full border-[2.5px] border-accent bg-surface ring-4 ring-surface sm:top-[1.9375rem]',
+                        'absolute top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full border-[2.5px] border-accent bg-page ring-4 ring-page sm:top-[1.9375rem]',
                       )}
                     />
                   </span>

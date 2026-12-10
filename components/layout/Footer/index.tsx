@@ -31,7 +31,7 @@ type Props = {
  * a last resort
  */
 const linkClass =
-  'inline-flex min-h-7 items-center text-small text-surface/70 hyphens-auto wrap-anywhere transition-colors duration-150 hover:text-surface aria-[current]:font-medium aria-[current]:text-surface pointer-coarse:min-h-11';
+  'inline-flex min-h-7 items-center text-small text-on-ink/70 hyphens-auto wrap-anywhere transition-colors duration-150 hover:text-on-ink aria-[current]:font-medium aria-[current]:text-on-ink pointer-coarse:min-h-11';
 
 /** The visible name of a social link: its CMS name, or the site's host when the name is empty */
 const socialLabel = (name: string | null | undefined, url: string) => {
@@ -58,7 +58,7 @@ const FooterColumn = ({
   children: ReactNode;
 }) => (
   <nav aria-labelledby={id} className={className}>
-    <h2 id={id} className="mb-2 text-small font-semibold text-surface">
+    <h2 id={id} className="mb-2 text-small font-semibold text-on-ink">
       {title}
     </h2>
     {children}
@@ -83,14 +83,14 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
     // lang lets the browser hyphenate the localized link titles
     <footer
       lang={toLanguageTag(locale)}
-      className="on-ink panel relative isolate mt-(--section-space) overflow-hidden mb-(--inset) bg-ink text-surface [main:has([data-closing])+&]:mt-0 [main:has([data-closing])+&]:rounded-t-none"
+      className="on-ink panel relative isolate mt-(--section-space) overflow-hidden mb-(--inset) bg-ink text-on-ink [main:has([data-closing])+&]:mt-0 [main:has([data-closing])+&]:rounded-t-none"
     >
       {/* Faint rings breathing in the bottom-left corner, answering the closing panel's top-right ones */}
       <span
         aria-hidden="true"
         className="breathe loop pointer-events-none absolute -bottom-[130px] -left-[130px] -z-10 size-[260px] rounded-full shadow-[0_0_0_64px_rgb(255_255_255/0.04),0_0_0_136px_rgb(255_255_255/0.026),0_0_0_216px_rgb(255_255_255/0.016)] [--loop-delay:-20s] [--loop-scale:1.06] [--loop-time:52s]"
       />
-      <div className="container-page pt-9 pb-8 lg:pt-10 [main:has([data-closing])+footer_&]:border-surface/15 [main:has([data-closing])+footer_&]:border-t">
+      <div className="container-page pt-9 pb-8 lg:pt-10 [main:has([data-closing])+footer_&]:border-on-ink/15 [main:has([data-closing])+footer_&]:border-t">
         <div className="grid-12 gap-y-8">
           <div className="col-span-full flex flex-col lg:col-span-5">
             {layout?.footerLogo?.url && (
@@ -111,7 +111,7 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
             {hasStructuredText(layout?.footerSubtitle) && (
               <div
                 className={cn(
-                  'max-w-[36ch] text-small text-surface/70 [&_a]:font-medium [&_a]:text-surface [&_a:hover]:underline [&_p+p]:mt-3',
+                  'max-w-[36ch] text-small text-on-ink/70 [&_a]:font-medium [&_a]:text-on-ink [&_a:hover]:underline [&_p+p]:mt-3',
                   layout.footerLogo?.url && 'mt-4',
                 )}
               >
@@ -119,7 +119,7 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
               </div>
             )}
             {/* From 1024px the year sits at the foot of this column, level with the last links */}
-            <p className="mt-auto hidden pt-6 text-small text-surface/60 lg:block">
+            <p className="mt-auto hidden pt-6 text-small text-on-ink/60 lg:block">
               {year}
             </p>
           </div>
@@ -198,7 +198,7 @@ const Footer = ({ fragment, languages, globalPageProps }: Props) => {
           )}
 
           {/* Narrower screens stack the columns, so the year closes the footer under a hairline */}
-          <p className="col-span-full border-surface/15 border-t pt-6 text-small text-surface/60 lg:hidden">
+          <p className="col-span-full border-on-ink/15 border-t pt-6 text-small text-on-ink/60 lg:hidden">
             {year}
           </p>
         </div>

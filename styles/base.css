@@ -10,8 +10,9 @@
     border-color: var(--color-line);
   }
   html {
-    color-scheme: light;
-    background-color: var(--color-surface);
+    /* Follows the system setting: scrollbars and form controls turn dark with the page */
+    color-scheme: light dark;
+    background-color: var(--color-page);
     color: var(--color-fg);
     /* The sticky header (64px) plus air, for in-page links */
     scroll-padding-top: 80px;
@@ -31,7 +32,7 @@
     display: none;
   }
   body {
-    background-color: var(--color-surface);
+    background-color: var(--color-page);
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -109,6 +110,24 @@
     background-color: color-mix(in srgb, var(--accent) 20%, transparent);
     color: inherit;
     box-decoration-break: clone;
+  }
+
+  /* Dark mode (the tokens are in styles/tokens.css). Fills that read by contrast in light
+     mode need an edge in dark: navy tiles sit below the page and get a hairline, pale
+     tiles a fainter one; accent fills glow softly and catch light on their top edge.
+     In @layer base, so a component's own shadow utility still wins */
+  @media (prefers-color-scheme: dark) {
+    .bg-ink {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    }
+    .bg-subtle {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.035);
+    }
+    .bg-accent {
+      box-shadow:
+        0 24px 60px -32px oklch(from var(--accent) 0.5 0.2 h / 0.7),
+        inset 0 1px 0 rgb(255 255 255 / 0.18);
+    }
   }
 
   /* Route changes (view transitions): styles/transitions.css */

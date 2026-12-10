@@ -129,7 +129,7 @@ const MobileNav = ({
     >
       <div
         ref={sheetRef}
-        className="mt-(--sheet-top) flex h-[calc(100%-var(--sheet-top))] flex-col bg-surface"
+        className="mt-(--sheet-top) flex h-[calc(100%-var(--sheet-top))] flex-col bg-page"
       >
         {/* The header row, where the real header sits, so nothing moves when the sheet opens */}
         <div className="container-page flex h-(--header-h) shrink-0 items-center justify-between gap-4 border-line border-b">

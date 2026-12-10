@@ -127,7 +127,7 @@ const Content: ContentComponent<PageProps, Query> = ({
           style={{ '--delay': '60ms' } as CSSProperties}
           className={cn(
             'relative mx-auto flex max-w-[60rem] flex-col overflow-hidden rounded-card p-7 sm:p-10 lg:p-12',
-            isLatest ? 'on-ink bg-ink text-surface' : 'bg-tint text-fg',
+            isLatest ? 'on-ink bg-ink text-on-ink' : 'bg-tint text-fg',
             motion.enter,
           )}
         >
@@ -144,7 +144,7 @@ const Content: ContentComponent<PageProps, Query> = ({
               className={cn(
                 'hit-44 inline-flex min-h-8 items-center gap-1.5 rounded-chip px-3.5 text-small font-semibold transition-colors duration-150',
                 isLatest
-                  ? 'bg-[rgb(255_255_255/0.1)] text-surface hover:bg-[rgb(255_255_255/0.18)]'
+                  ? 'bg-[rgb(255_255_255/0.1)] text-on-ink hover:bg-[rgb(255_255_255/0.18)]'
                   : 'bg-surface text-accent-ink hover:bg-subtle',
               )}
             >
@@ -158,7 +158,7 @@ const Content: ContentComponent<PageProps, Query> = ({
               name={changelogEntry.versionName}
               labelClassName={cn(
                 'mb-3',
-                isLatest ? 'text-surface/70' : 'text-fg-muted',
+                isLatest ? 'text-on-ink/70' : 'text-fg-muted',
               )}
               numberClassName="text-[clamp(4.5rem,13vw,9rem)]"
               plainClassName="text-h1"
@@ -168,7 +168,7 @@ const Content: ContentComponent<PageProps, Query> = ({
             <p
               className={cn(
                 'relative mt-5 text-small tabular-nums',
-                isLatest ? 'text-surface/70' : 'text-fg-muted',
+                isLatest ? 'text-on-ink/70' : 'text-fg-muted',
               )}
             >
               {`${uiLabel(locale, 'released')} `}

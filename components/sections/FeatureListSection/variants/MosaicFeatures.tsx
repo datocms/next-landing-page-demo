@@ -26,8 +26,8 @@ const ShapeTile = ({
     )}
   >
     {kind === 'sun' ? (
-      // A white half disc rising from the tile's bottom edge
-      <span className="absolute bottom-0 left-1/2 aspect-[2/1] w-[68%] -translate-x-1/2 translate-y-[12%] rounded-t-full bg-surface" />
+      // A half disc of the page colour rising from the tile's bottom edge
+      <span className="absolute bottom-0 left-1/2 aspect-[2/1] w-[68%] -translate-x-1/2 translate-y-[12%] rounded-t-full bg-page" />
     ) : (
       // An accent quarter circle growing out of the bottom-right corner
       <span className="absolute right-0 bottom-0 aspect-square w-[70%] rounded-tl-full bg-accent" />

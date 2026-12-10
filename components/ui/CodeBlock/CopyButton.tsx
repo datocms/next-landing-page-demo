@@ -69,9 +69,9 @@ const CopyButton = ({
       aria-label={accessibleLabel}
       onClick={() => copy(code)}
       className={cn(
-        'inline-flex h-7 items-center rounded-chip px-2.5 text-ui font-medium transition-colors duration-150 hover:bg-surface/10 hover:text-surface focus-visible:-outline-offset-2 pointer-coarse:h-11',
+        'inline-flex h-7 items-center rounded-chip px-2.5 text-ui font-medium transition-colors duration-150 hover:bg-on-ink/10 hover:text-on-ink focus-visible:-outline-offset-2 pointer-coarse:h-11',
         // The docs' button stays lit while it says "Copied"
-        withIcon && copied ? 'bg-surface/10 text-surface' : 'text-surface/65',
+        withIcon && copied ? 'bg-on-ink/10 text-on-ink' : 'text-on-ink/65',
         withIcon && 'gap-1.5',
         className,
       )}

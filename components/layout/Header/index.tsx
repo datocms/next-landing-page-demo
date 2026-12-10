@@ -94,7 +94,7 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
       </a>
 
       <header
-        className="group/header sticky top-0 z-50 h-(--header-h) before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-surface before:opacity-0 before:shadow-[0_1px_0_var(--color-line)] before:transition-opacity before:duration-300 before:ease-[cubic-bezier(0.2,0.7,0.2,1)] before:content-[''] data-[scrolled=true]:before:opacity-100"
+        className="group/header sticky top-0 z-50 h-(--header-h) before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-page before:opacity-0 before:shadow-[0_1px_0_var(--color-line)] before:transition-opacity before:duration-300 before:ease-[cubic-bezier(0.2,0.7,0.2,1)] before:content-[''] data-[scrolled=true]:before:opacity-100"
         style={{ viewTransitionName: 'site-header' }}
         data-scrolled={scrolled}
         data-collapsed={collapsed}
