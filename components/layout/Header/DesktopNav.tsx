@@ -173,10 +173,11 @@ const NavDropdown = ({
 };
 
 /**
- * The header's inline nav, from 1024px: a white pill centred between the logo and
- * the language menu. min-w-0 lets it shrink below its
- * items, so the language selector always stays in place; while the header is
- * collapsed it stays laid out but invisible, so it can still be measured.
+ * The header's inline nav, from 1024px: a pill centred on the page, with the same
+ * room kept on both sides (the language menu sits in the one at the end). min-w-0
+ * lets it shrink below its items, so the language selector always stays in place;
+ * while the header is collapsed it stays laid out but invisible, so it can still be
+ * measured.
  */
 const DesktopNav = ({ items, pathname, locale, ref, listRef }: Props) => {
   // A page listed both in the bar and in a dropdown is marked once, in the bar
@@ -198,7 +199,7 @@ const DesktopNav = ({ items, pathname, locale, ref, listRef }: Props) => {
     <nav
       ref={ref}
       aria-label={uiString(locale, 'mainNavigation')}
-      className="hidden min-w-0 flex-1 justify-center group-data-[collapsed=true]/header:invisible lg:flex"
+      className="hidden min-w-0 flex-1 justify-center group-data-[collapsed=true]/header:invisible lg:mx-20 lg:flex"
     >
       <ul
         ref={setList}

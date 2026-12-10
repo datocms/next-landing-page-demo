@@ -1,12 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useCallback, useRef, useState } from 'react';
 import PageTransition from '@/components/layout/PageTransition';
 import { CaretIcon } from '@/components/ui/icons';
-import { altWithMarker } from '@/lib/datocms/contentLink';
 import type { SiteLocale } from '@/lib/datocms/graphql';
 import { uiLabel, uiString } from '@/lib/i18n/uiStrings';
 import type { ResolvedGlobalPageProps } from '@/utils/globalPageProps';
@@ -17,13 +15,6 @@ import DocsDrawer from './DocsDrawer';
 
 type Props = {
   globalPageProps: ResolvedGlobalPageProps;
-  /** The documentation home's logo (the wordmark) */
-  logo?: {
-    url: string;
-    alt?: string | null;
-    width?: number | null;
-    height?: number | null;
-  } | null;
   /** The documentation tree */
   pages: readonly DocsTreePage[];
   footerText?: string | null;
@@ -41,7 +32,6 @@ const DRAWER_ID = 'docs-nav';
  */
 const DocsShell = ({
   globalPageProps,
-  logo,
   pages,
   footerText,
   languages,
@@ -65,23 +55,13 @@ const DocsShell = ({
     setDrawerOpen(false);
   }
 
-  // Rendered twice: in the header and, at the same place, in the drawer
+  // The way back to the documentation home, at the start of the drawer's top row
   const brand = (
     <Link
       href={docsHomeUrl(globalPageProps)}
       aria-label={uiString(locale, 'docsHome')}
-      className="flex shrink-0 items-center gap-2.5"
+      className="flex shrink-0 items-center"
     >
-      {logo?.url && (
-        <Image
-          src={logo.url}
-          alt={altWithMarker('', logo.alt)}
-          width={logo.width || 111}
-          height={logo.height || 28}
-          className="h-7 w-auto"
-          preload
-        />
-      )}
       <span className="inline-flex min-h-6 items-center rounded-chip bg-subtle px-2.5 text-[0.78125rem] font-semibold text-accent-ink">
         {uiLabel(locale, 'docsBadge')}
       </span>

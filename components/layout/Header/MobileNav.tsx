@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import {
   type CSSProperties,
   type MouseEvent,
-  type ReactNode,
   useEffect,
   useRef,
   useState,
@@ -27,8 +25,6 @@ type Props = {
   top: number;
   items: NavItem[];
   pathname: string;
-  logo: ReactNode;
-  homeHref: string;
   globalPageProps: ResolvedGlobalPageProps;
   languages: SiteLocale[];
 };
@@ -40,8 +36,8 @@ const DESKTOP_QUERY = '(min-width: 64rem)';
  * The navigation sheet, below 1024px (and wider while the header is
  * collapsed), built on a modal <dialog>: the page is inert, focus stays
  * inside, Escape closes it natively and focus returns to the menu button. It
- * is a white sheet from where the header sits to the bottom of the screen,
- * and it repeats the header row, so the logo and the button do not move.
+ * is a sheet of the page colour from where the header sits to the bottom of the
+ * screen, and it repeats the header row, so the button does not move.
  */
 const MobileNav = ({
   id,
@@ -51,8 +47,6 @@ const MobileNav = ({
   top,
   items,
   pathname,
-  logo,
-  homeHref,
   globalPageProps,
   languages,
 }: Props) => {
@@ -132,15 +126,7 @@ const MobileNav = ({
         className="mt-(--sheet-top) flex h-[calc(100%-var(--sheet-top))] flex-col bg-page"
       >
         {/* The header row, where the real header sits, so nothing moves when the sheet opens */}
-        <div className="container-page flex h-(--header-h) shrink-0 items-center justify-between gap-4 border-line border-b">
-          <Link
-            href={homeHref}
-            aria-label={uiString(locale, 'home')}
-            onClick={onClose}
-            className="flex shrink-0 items-center"
-          >
-            {logo}
-          </Link>
+        <div className="container-page flex h-(--header-h) shrink-0 items-center justify-end border-line border-b">
           <button
             ref={closeButtonRef}
             type="button"

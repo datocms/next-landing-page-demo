@@ -1,12 +1,9 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import MotionObserver from '@/components/motion/MotionObserver';
 import { MenuIcon } from '@/components/ui/icons';
-import { altWithMarker } from '@/lib/datocms/contentLink';
 import {
   type FragmentOf,
   readFragment,
@@ -14,7 +11,6 @@ import {
 } from '@/lib/datocms/graphql';
 import { uiString } from '@/lib/i18n/uiStrings';
 import type { ResolvedGlobalPageProps } from '@/utils/globalPageProps';
-import { pageUrl } from '@/utils/routes';
 import DesktopNav from './DesktopNav';
 import { HeaderFragment } from './fragment';
 import LanguageSelector from './LanguageSelector';
@@ -31,18 +27,15 @@ type Props = {
 const MOBILE_NAV_ID = 'mobile-nav';
 
 /**
- * The site header: skip link, then the
- * sticky row with the logo, the CMS menu and the language menu, or the menu
- * button that opens the navigation sheet when the menu doesn't fit
+ * The site header: skip link, then the sticky row with the CMS menu centred on
+ * the page and the language menu at its end, or the menu button that opens the
+ * navigation sheet when the menu doesn't fit
  */
 const Header = ({ globalPageProps, fragment, languages }: Props) => {
   const layout = readFragment(HeaderFragment, fragment);
   const pathname = usePathname();
   const navItems = buildNavItems(layout?.menu, globalPageProps);
-  const homeHref = pageUrl(globalPageProps, 'home');
   const { locale } = globalPageProps.params;
-
-  const logoLinkRef = useRef<HTMLAnchorElement>(null);
 
   // At the top the header is transparent, so a hero panel shows through it; once the
   // page has scrolled its white backing (a ::before, so only opacity animates) fades in
@@ -69,20 +62,7 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
     setMenuOpen(false);
   }
 
-  const { collapsed, navRef, listRef, languageRef, menuButtonRef } =
-    useNavCollapse();
-
-  // The wordmark is an SVG about 28px tall; its own size keeps the slot from shifting
-  const logo = layout?.logo.url ? (
-    <Image
-      src={layout.logo.url}
-      alt={altWithMarker('', layout.logo.alt)}
-      width={layout.logo.width ?? 111}
-      height={layout.logo.height ?? 28}
-      className="h-7 w-auto"
-      preload
-    />
-  ) : null;
+  const { collapsed, navRef, listRef } = useNavCollapse();
 
   return (
     <>
@@ -99,16 +79,7 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
         data-scrolled={scrolled}
         data-collapsed={collapsed}
       >
-        <div className="container-page flex h-full items-center gap-6">
-          <Link
-            ref={logoLinkRef}
-            href={homeHref}
-            aria-label={uiString(locale, 'home')}
-            className="flex shrink-0 items-center transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:opacity-85 motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.98] motion-safe:active:duration-100"
-          >
-            {logo}
-          </Link>
-
+        <div className="container-page relative flex h-full items-center">
           <DesktopNav
             ref={navRef}
             listRef={listRef}
@@ -117,12 +88,11 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
             locale={locale}
           />
 
-          <div className="relative z-10 ml-auto flex shrink-0 items-center">
+          {/* Out of flow, at the row's end: the nav keeps the same room on both sides
+              (DesktopNav), so it stays centred on the page */}
+          <div className="absolute inset-y-0 right-(--gutter) z-10 flex items-center">
             {languages.length > 1 && (
-              <div
-                ref={languageRef}
-                className="hidden group-data-[collapsed=true]/header:invisible group-data-[collapsed=true]/header:absolute group-data-[collapsed=true]/header:right-0 lg:block"
-              >
+              <div className="hidden group-data-[collapsed=true]/header:invisible group-data-[collapsed=true]/header:absolute group-data-[collapsed=true]/header:right-0 lg:block">
                 <LanguageSelector
                   globalPageProps={globalPageProps}
                   languages={languages}
@@ -130,7 +100,6 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
               </div>
             )}
             <button
-              ref={menuButtonRef}
               type="button"
               aria-label={uiString(locale, 'openMenu')}
               aria-expanded={menuOpen}
@@ -155,8 +124,6 @@ const Header = ({ globalPageProps, fragment, languages }: Props) => {
         top={menuTop}
         items={navItems}
         pathname={pathname}
-        logo={logo}
-        homeHref={homeHref}
         globalPageProps={globalPageProps}
         languages={languages}
       />

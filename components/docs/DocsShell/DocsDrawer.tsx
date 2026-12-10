@@ -23,7 +23,7 @@ type Props = {
   menuButtonRef: RefObject<HTMLButtonElement | null>;
   /** 'site-sheet' while the drawer belongs to the current page (see DocsShell) */
   viewTransitionName?: string;
-  /** The header's logo link, repeated where it sits so nothing moves */
+  /** The link to the documentation home (the Docs badge), at the start of the top row */
   brand: ReactNode;
   siteHref: string;
   globalPageProps: ResolvedGlobalPageProps;
