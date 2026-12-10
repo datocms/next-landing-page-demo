@@ -111,7 +111,7 @@ const MosaicPosts = ({
                   globalPageProps={globalPageProps}
                   className={cn(
                     'relative isolate flex h-full min-h-56 flex-col overflow-hidden rounded-card p-6 sm:p-8',
-                    tone === 'ink' ? 'on-ink bg-ink text-surface' : 'bg-subtle',
+                    tone === 'ink' ? 'on-ink bg-ink text-on-ink' : 'bg-subtle',
                   )}
                 >
                   {tone === 'ink' && (
@@ -136,7 +136,7 @@ const MosaicPosts = ({
                       )}
                       className={cn(
                         'mt-2 line-clamp-2 text-small',
-                        tone === 'ink' ? 'text-surface/70' : 'text-fg-muted',
+                        tone === 'ink' ? 'text-on-ink/70' : 'text-fg-muted',
                       )}
                     >
                       {text}
@@ -149,8 +149,7 @@ const MosaicPosts = ({
                     author={author}
                     className={cn(
                       'mt-auto pt-6',
-                      tone === 'ink' &&
-                        'text-surface/75! [&_*]:text-surface/75',
+                      tone === 'ink' && 'text-on-ink/75! [&_*]:text-on-ink/75',
                     )}
                   />
                 </PostLink>

@@ -13,7 +13,7 @@ const fill = (index: number) =>
   index === 2
     ? 'bg-accent text-on-accent'
     : index === 6
-      ? 'bg-ink text-surface'
+      ? 'bg-ink text-on-ink'
       : 'bg-subtle text-fg';
 
 /**

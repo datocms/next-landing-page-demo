@@ -53,12 +53,6 @@ export const query = graphql(
     }
     documentationHome(locale: $locale, fallbackLocales: $fallbackLocales) {
       footerText
-      logo {
-        url
-        alt
-        width
-        height
-      }
     }
     layout(locale: $locale, fallbackLocales: $fallbackLocales) {
       ...HeaderFragment

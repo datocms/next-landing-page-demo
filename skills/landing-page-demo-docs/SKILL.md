@@ -52,7 +52,7 @@ Before schema or content operations:
 ### Change docs home
 
 1. Inspect the `documentation_home` singleton through MCP.
-2. Update title, subtitle, logo, footer text, or featured pages (`featured_pages`) as requested.
+2. Update title, subtitle, footer text, or featured pages (`featured_pages`) as requested. The docs home's `logo` field is not rendered.
 3. Keep featured pages linked to valid `documentation_page` records.
 4. Publish the singleton if the change should be public.
 5. Verify `/docs` and featured docs cards.

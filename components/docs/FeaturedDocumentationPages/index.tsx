@@ -29,14 +29,14 @@ const PATTERN: [span: string, tone: Tone][] = [
 
 const FILL: Record<Tone, string> = {
   accent: 'bg-accent text-on-accent',
-  ink: 'bg-ink text-surface on-ink',
+  ink: 'bg-ink text-on-ink on-ink',
   pale: 'bg-subtle text-fg',
   tint: 'bg-tint text-fg',
 };
 
 const MUTED: Record<Tone, string> = {
   accent: 'text-on-accent/85',
-  ink: 'text-surface/70',
+  ink: 'text-on-ink/70',
   pale: 'text-fg-muted',
   tint: 'text-fg-muted',
 };
@@ -44,7 +44,7 @@ const MUTED: Record<Tone, string> = {
 // The arrow's disc: translucent white on the strong fills, white on the pale ones
 const DISC: Record<Tone, string> = {
   accent: 'bg-[rgb(255_255_255/0.16)] text-on-accent',
-  ink: 'bg-[rgb(255_255_255/0.1)] text-surface',
+  ink: 'bg-[rgb(255_255_255/0.1)] text-on-ink',
   pale: 'bg-surface text-accent-ink',
   tint: 'bg-surface text-accent-ink',
 };

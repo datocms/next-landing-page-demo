@@ -36,7 +36,9 @@ const BrandLogo = ({ brand, locale, className }: Props) => {
       sizes="160px"
       className={cn(
         'w-auto object-contain opacity-70 transition-opacity duration-150 hover:opacity-100',
-        isVector ? 'brightness-0' : 'mix-blend-multiply grayscale',
+        isVector
+          ? 'brightness-0 dark:invert'
+          : 'mix-blend-multiply grayscale dark:mix-blend-screen dark:invert',
         className,
       )}
     />

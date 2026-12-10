@@ -38,7 +38,7 @@ const Content: ContentComponent<PageProps, Query> = ({
           style={
             { '--loop-time': '36s', '--loop-scale': 1.06 } as CSSProperties
           }
-          className="breathe loop pointer-events-none absolute -top-[110px] -right-[110px] -z-10 size-[220px] rounded-full shadow-[0_0_0_56px_rgb(255_255_255/0.45),0_0_0_118px_rgb(255_255_255/0.3),0_0_0_186px_rgb(255_255_255/0.18)] max-sm:-top-[150px] max-sm:-right-[150px]"
+          className="breathe loop pointer-events-none absolute -top-[110px] -right-[110px] -z-10 size-[220px] rounded-full shadow-[0_0_0_56px_rgb(255_255_255/0.45),0_0_0_118px_rgb(255_255_255/0.3),0_0_0_186px_rgb(255_255_255/0.18)] dark:shadow-[0_0_0_56px_rgb(255_255_255/0.045),0_0_0_118px_rgb(255_255_255/0.03),0_0_0_186px_rgb(255_255_255/0.018)] max-sm:-top-[150px] max-sm:-right-[150px]"
         />
 
         <p

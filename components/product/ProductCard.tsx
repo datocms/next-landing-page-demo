@@ -37,7 +37,7 @@ type CardProps = {
 
 // The white card every piece sits in
 const CARD =
-  'rounded-tile bg-surface text-left text-[12.5px] leading-[1.45] text-fg shadow-[0_0_0_1px_rgb(9_14_52/0.06),0_30px_50px_-30px_rgb(9_14_52/0.35)]';
+  'rounded-tile bg-surface text-left text-[12.5px] leading-[1.45] text-fg shadow-[0_0_0_1px_rgb(9_14_52/0.06),0_30px_50px_-30px_rgb(9_14_52/0.35)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.07),0_30px_50px_-30px_rgb(0_0_0/0.6)]';
 
 /** Monday to Sunday, as the locale abbreviates them: the axis under a line chart */
 const weekdays = (locale: string) =>

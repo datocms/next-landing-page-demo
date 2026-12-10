@@ -102,6 +102,8 @@ const PlanCards = ({ plans, highlighted, locale }: Props) => {
               <PlanButton
                 plan={plan}
                 primary={false}
+                // On the featured plan's accent fill, a white pill in both modes
+                variant={isHighlighted ? 'light' : undefined}
                 locale={locale}
                 size="lg"
                 className="w-full"

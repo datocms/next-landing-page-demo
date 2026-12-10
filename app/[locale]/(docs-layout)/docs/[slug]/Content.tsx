@@ -113,7 +113,7 @@ const Content: ContentComponent<PageProps, Query> = ({
           style={
             { '--loop-time': '36s', '--loop-scale': 1.06 } as CSSProperties
           }
-          className="breathe loop pointer-events-none absolute -top-[120px] -right-[120px] -z-10 size-[200px] rounded-full shadow-[0_0_0_50px_rgb(255_255_255/0.45),0_0_0_104px_rgb(255_255_255/0.3),0_0_0_164px_rgb(255_255_255/0.18)] max-sm:-top-[150px] max-sm:-right-[150px]"
+          className="breathe loop pointer-events-none absolute -top-[120px] -right-[120px] -z-10 size-[200px] rounded-full shadow-[0_0_0_50px_rgb(255_255_255/0.45),0_0_0_104px_rgb(255_255_255/0.3),0_0_0_164px_rgb(255_255_255/0.18)] dark:shadow-[0_0_0_50px_rgb(255_255_255/0.045),0_0_0_104px_rgb(255_255_255/0.03),0_0_0_164px_rgb(255_255_255/0.018)] max-sm:-top-[150px] max-sm:-right-[150px]"
         />
         <ol className="arrive flex flex-wrap items-center gap-x-2 gap-y-1 text-small">
           {crumbs.map((crumb) => (

@@ -50,7 +50,7 @@ const CtaSplit = ({ fragment, as: Heading = 'h2' }: Props) => {
         </Heading>
         <div>
           {hasStructuredText(subtitle) && (
-            <div className="max-w-[28rem] text-lead text-surface/70 [&_p+p]:mt-3">
+            <div className="max-w-[28rem] text-lead text-on-ink/70 [&_p+p]:mt-3">
               <DatoStructuredText data={subtitle} />
             </div>
           )}

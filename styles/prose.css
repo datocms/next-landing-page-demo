@@ -363,7 +363,7 @@
     & .hljs-regexp,
     & .hljs-template-tag,
     & .hljs-meta .hljs-string {
-      color: var(--accent-line);
+      color: var(--accent-on-ink);
     }
     & .hljs-keyword,
     & .hljs-selector-tag,
@@ -375,7 +375,7 @@
     }
     /* A tag's name in ink inside its muted brackets */
     & .hljs-tag .hljs-name {
-      color: #fff;
+      color: var(--color-on-ink);
     }
     & .hljs-title,
     & .hljs-section,
@@ -392,7 +392,7 @@
       display: block;
       margin-inline: -20px;
       padding-inline: 18px 20px;
-      border-left: 2px solid var(--accent-line);
+      border-left: 2px solid var(--accent-on-ink);
       background-color: rgb(255 255 255 / 0.07);
     }
   }

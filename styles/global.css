@@ -4,7 +4,8 @@
  *
  * Design language: a white page, neutral greys and one accent, set in DatoCMS
  * (Layout › Main color). Components are styled with utilities; global CSS only
- * holds what utilities can't express. Light mode only.
+ * holds what utilities can't express. Dark mode follows the system setting: the
+ * colour roles take dark values in tokens.css, so components rarely need `dark:`.
  */
 @layer theme, base, components, utilities;
 @import 'tailwindcss';

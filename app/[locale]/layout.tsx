@@ -1,4 +1,5 @@
 import '@/styles/global.css';
+import type { Viewport } from 'next';
 import { draftMode } from 'next/headers';
 import { toNextMetadata } from 'react-datocms/seo';
 import ContentLink from '@/components/datocms/ContentLink';
@@ -39,6 +40,17 @@ const query = graphql(
   `,
   [TagFragment],
 );
+
+// Light and dark follow the visitor's system setting (styles/tokens.css): the meta tag lets
+// the browser paint its own UI and the first frame in the right scheme, and the theme colours
+// (the page colour of each) tint the mobile browser bar to match
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#17161b' },
+  ],
+};
 
 // Every page gets the favicon set in the DatoCMS project settings
 // Every page reads the visitor's API token from the request (see

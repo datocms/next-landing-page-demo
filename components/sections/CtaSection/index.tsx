@@ -52,7 +52,7 @@ const CtaSection = ({ fragment, as: Heading = 'h2' }: Props) => {
           {title}
         </Heading>
         {hasStructuredText(subtitle) && (
-          <div className="mt-4 max-w-[36rem] text-lead text-surface/70 [&_p+p]:mt-3">
+          <div className="mt-4 max-w-[36rem] text-lead text-on-ink/70 [&_p+p]:mt-3">
             <DatoStructuredText data={subtitle} />
           </div>
         )}

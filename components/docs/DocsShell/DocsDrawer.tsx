@@ -23,7 +23,7 @@ type Props = {
   menuButtonRef: RefObject<HTMLButtonElement | null>;
   /** 'site-sheet' while the drawer belongs to the current page (see DocsShell) */
   viewTransitionName?: string;
-  /** The header's logo link, repeated where it sits so nothing moves */
+  /** The link to the documentation home (the Docs badge), at the start of the top row */
   brand: ReactNode;
   siteHref: string;
   globalPageProps: ResolvedGlobalPageProps;
@@ -109,7 +109,7 @@ const DocsDrawer = ({
       onClose={onClose}
       onClick={closeOnLinkClick}
       style={{ viewTransitionName }}
-      className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-surface p-0 text-fg opacity-0 transition-[opacity,overlay,display] transition-discrete duration-100 ease-linear backdrop:bg-transparent open:opacity-100 starting:open:opacity-0"
+      className="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-page p-0 text-fg opacity-0 transition-[opacity,overlay,display] transition-discrete duration-100 ease-linear backdrop:bg-transparent open:opacity-100 starting:open:opacity-0"
     >
       <div className="flex h-full flex-col">
         <div className="container-page flex h-(--header-h) shrink-0 items-center justify-between gap-4 border-line border-b">

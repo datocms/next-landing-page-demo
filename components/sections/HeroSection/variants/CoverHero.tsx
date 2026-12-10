@@ -27,7 +27,7 @@ const CoverHero = ({ fragment }: Props) => {
   return (
     <section
       aria-labelledby={headingId}
-      className="on-ink panel relative isolate overflow-hidden bg-ink text-surface"
+      className="on-ink panel relative isolate overflow-hidden bg-ink text-on-ink"
     >
       {cover?.responsiveImage && (
         <div
@@ -67,7 +67,7 @@ const CoverHero = ({ fragment }: Props) => {
         />
         <HeroLead
           text={subtitle}
-          className="arrive mt-6 max-w-[34rem] text-surface/85 [--arrive:150ms]"
+          className="arrive mt-6 max-w-[34rem] text-on-ink/85 [--arrive:150ms]"
         />
         <CmsButtons
           buttons={buttons}

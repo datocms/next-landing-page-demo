@@ -36,7 +36,7 @@ Before schema or content operations:
 - Design tokens and shared primitives: `styles/theme.css`, `styles/tokens.css`, `styles/utilities.css` and `styles/base.css`, all imported by `styles/global.css`, plus the `components/ui/` primitives (`Button`, `AppLink`, `TextLink`, icons). The shell is styled with utilities in its own components. The site is light only: the announcement is a `subtle` strip under a hairline border. Section-level styling rules (tokens, primitives, motion) are in the `landing-page-demo-sections` skill and apply to the shell too.
 - Shell copy that has no CMS field (footer column headings such as Legal, Social and Language, the 404 page) comes from `uiString(locale, key)` in `@/lib/i18n/uiStrings` (rules in `landing-page-demo-sections`).
 - DatoCMS singleton: `layout`.
-- Layout fields include `logo`, `main_color`, `notification`, `menu`, `footer_logo`, `footer_subtitle`, `social_media_links`, and `footer_links`.
+- Layout fields include `logo` (still in the schema, but not rendered: the header carries no logo), `main_color`, `notification`, `menu`, `footer_logo`, `footer_subtitle`, `social_media_links`, and `footer_links`.
 - Menu blocks are `menu_item` and `menu_dropdown`; a `menu_item` links (`link`) to a Page or to the Documentation Home. Social link blocks are `social_media_icon`.
 
 ## Common workflows

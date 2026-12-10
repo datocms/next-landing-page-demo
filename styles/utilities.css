@@ -183,6 +183,10 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
 @utility tile {
   border-radius: var(--card-radius, var(--radius-card));
   background-color: var(--color-subtle);
+  /* Dark: a faint light edge, as the tile is only a step above the page */
+  @media (prefers-color-scheme: dark) {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.035);
+  }
 }
 
 /* A linked card answers the pointer: its border darkens (put it beside `card`) */
@@ -215,13 +219,33 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
 /* The tinted panel (hero, reviews): one pale tint easing into a slightly deeper one */
 @utility panel-tint {
   background-image: linear-gradient(165deg, var(--pale), var(--ice));
+  /* Dark: the accent glows softly behind the right half, where the hero's picture
+     stands, over a near-neutral wash that eases into the tint; a hairline keeps the edge */
+  @media (prefers-color-scheme: dark) {
+    background-image:
+      radial-gradient(
+        45% 65% at 74% 42%,
+        oklch(from var(--accent) 0.45 0.16 h / 0.38),
+        transparent 72%
+      ),
+      linear-gradient(
+        165deg,
+        oklch(from var(--accent) 0.235 0.012 calc(h + 26)),
+        var(--ice)
+      );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
 }
 /* The dark panel (the closing call to action and footer) */
 @utility panel-ink {
-  background-image: linear-gradient(180deg, #0f1546, var(--color-ink));
-  color: #fff;
-  --focus-ring: #fff;
+  background-image: linear-gradient(180deg, var(--ink-top), var(--color-ink));
+  color: var(--color-on-ink);
+  --focus-ring: var(--color-on-ink);
   --focus-halo: var(--color-ink);
+  /* Dark: the panel sits below the page, so a hairline draws its edge */
+  @media (prefers-color-scheme: dark) {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
 }
 
 /* A quiet band behind a whole section (reviews, a feature list): the tinted panel */
@@ -229,6 +253,14 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
   margin-inline: var(--inset);
   border-radius: var(--panel-radius);
   background-image: linear-gradient(180deg, var(--pale), var(--ice));
+  @media (prefers-color-scheme: dark) {
+    background-image: linear-gradient(
+      180deg,
+      oklch(from var(--accent) 0.235 0.012 calc(h + 26)),
+      oklch(from var(--accent) 0.255 0.022 calc(h + 14))
+    );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
 }
 
 /* The hero: a wash of the accent (about 20% at its peak) and a faint line grid
@@ -299,8 +331,8 @@ main:has(> :is(.section, .section-lead):not(.band):not(.panel):last-child)
 
 /* On a navy panel (the footer, a dark tile) the focus ring is light around a dark halo */
 @utility on-ink {
-  --focus-ring: var(--color-surface);
-  --focus-halo: var(--color-fg);
+  --focus-ring: var(--color-on-ink);
+  --focus-halo: var(--color-ink);
 }
 
 /* Extends a small control's hit area to 44px without changing its box */

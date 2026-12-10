@@ -87,7 +87,7 @@ const TimelineSection = ({ fragment }: Props) => {
                           'block rounded-full',
                           newest
                             ? 'size-4 bg-accent shadow-[0_0_0_6px_var(--color-accent-soft)]'
-                            : 'size-3.5 border-[3px] border-fg bg-surface',
+                            : 'size-3.5 border-[3px] border-fg bg-page',
                         )}
                       />
                     </span>

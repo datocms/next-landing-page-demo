@@ -93,7 +93,7 @@ const PlanTabs = ({ plans, highlighted, locale }: Props) => {
                 tone="accent"
               />
               {plan.priceNote && (
-                <p className="mt-2 text-[0.875rem] text-surface/70">
+                <p className="mt-2 text-[0.875rem] text-on-ink/70">
                   {plan.priceNote}
                 </p>
               )}

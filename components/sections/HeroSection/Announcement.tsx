@@ -31,7 +31,7 @@ const PILL =
 const TONE = {
   default: 'bg-surface text-fg shadow-[0_6px_18px_-12px_rgb(9_14_52/0.3)]',
   glass:
-    'bg-[rgb(255_255_255/0.14)] text-surface shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] backdrop-blur-md',
+    'bg-[rgb(255_255_255/0.14)] text-on-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] backdrop-blur-md',
 };
 
 /**
@@ -68,7 +68,7 @@ const Announcement = ({ field, label, tone = 'default', className }: Props) => {
         <CaretIcon
           className={cn(
             'size-3.5 shrink-0 -rotate-90',
-            tone === 'glass' ? 'text-surface/70' : 'text-fg-muted',
+            tone === 'glass' ? 'text-on-ink/70' : 'text-fg-muted',
           )}
         />
       )}

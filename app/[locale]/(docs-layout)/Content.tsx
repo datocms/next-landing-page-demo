@@ -11,9 +11,9 @@ const Content: ContentComponent<PageProps, Query> = ({
 }) => {
   if (!data.allDocumentationPages.length || !data.documentationHome) notFound();
 
-  const { logo, footerText } = data.documentationHome;
+  const { footerText } = data.documentationHome;
 
-  // The site's own header (logo, pill menu, languages) sits over the docs too
+  // The site's own header (pill menu, languages) sits over the docs too
   return (
     <>
       <Header
@@ -23,7 +23,6 @@ const Content: ContentComponent<PageProps, Query> = ({
       />
       <DocsShell
         globalPageProps={globalPageProps}
-        logo={logo}
         pages={data.allDocumentationPages}
         footerText={footerText}
         languages={data._site.locales}
