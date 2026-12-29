@@ -130,7 +130,9 @@ export async function POST(request: Request) {
   const baseUrl = body.frontendUrl as string;
 
   try {
-    if (!(await isOurProject(client, process.env.DATOCMS_CMA_TOKEN!))) {
+    if (
+      !(await isOurProject(client, process.env.DATOCMS_READONLY_API_TOKEN!))
+    ) {
       return Response.json(
         { success: false, error: 'Invalid token' },
         withCORS({ status: 401 }),

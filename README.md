@@ -40,8 +40,8 @@ app/                      Routes (Next.js App Router)
                           Posts, authors, tags, changelog entries and legal pages
     (docs-layout)/        The documentation area, with its own sidebar shell
   api/                    Endpoints for DatoCMS and Draft Mode: draft enable and
-                          disable, preview links, SEO analysis, cache
-                          invalidation, post-install setup
+                          disable, real-time updates, preview links, SEO
+                          analysis, cache invalidation, post-install setup
 components/
   sections/               One folder per block of the Page model's "Sections" field
   blocks/                 Blocks embedded in Structured Text (blog posts)
@@ -107,7 +107,7 @@ Once the setup of the project and repo is done, clone the repo locally.
 
 In your DatoCMS' project, go to the **Settings** menu at the top and click **API tokens**.
 
-Create three DatoCMS API tokens: `CDA Only (Published)`, `CDA Only (Draft)`, and `CMA Only (Read)`.
+The website uses a single API token, `Content read-only`. If your project does not have it, create it with access to the Content Delivery API, the Content Delivery API with draft content, and the Content Management API, and give it a role that can only read.
 
 Next, copy the `.env.example` file in this directory to `.env` (which will be ignored by Git):
 
@@ -115,7 +115,7 @@ Next, copy the `.env.example` file in this directory to `.env` (which will be ig
 cp .env.example .env
 ```
 
-and set `DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN`, `DATOCMS_DRAFT_CONTENT_CDA_TOKEN`, and `DATOCMS_CMA_TOKEN` with the matching token values. Set `DATOCMS_BASE_EDITING_URL` to your project's admin URL (`https://<your-project>.admin.datocms.com`): Content Link uses it to open the clicked field in DatoCMS.
+and set `DATOCMS_READONLY_API_TOKEN` to the value of that token. Set `DATOCMS_BASE_EDITING_URL` to your project's admin URL (`https://<your-project>.admin.datocms.com`): Content Link uses it to open the clicked field in DatoCMS.
 
 Then set the three secret tokens that guard the endpoints used for Web Previews, SEO/Readability Analysis and cache invalidation. Generate a different, cryptographically-secure random string for each of them (`openssl rand -hex 32` is a good way to do it) — never reuse the same value across projects:
 
@@ -129,6 +129,12 @@ CACHE_INVALIDATION_SECRET_TOKEN=<random string>
 `DRAFT_SECRET_TOKEN` is also the password the site's Draft Mode toggle asks for.
 
 > If you deployed this demo with the "Deploy with DatoCMS" button, these three secrets were generated randomly for you and shown on the last step of the setup wizard. If you no longer have them, set new ones from your hosting provider's environment variable settings.
+
+#### How the API token is used
+
+`DATOCMS_READONLY_API_TOKEN` also reads drafts, so it stays on the server: never give it a `NEXT_PUBLIC_` name, and never pass it to a client component.
+
+The server selects published content or drafts from the Draft Mode session, for the pages and for the real-time updates. `RealTime.tsx` subscribes through `/api/realtime-subscriptions`, which opens the channel with the token and gives the browser only its URL.
 
 #### Run your project locally
 
