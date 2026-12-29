@@ -5,7 +5,6 @@ import type {
   GlobalPageProps,
   ResolvedGlobalPageProps,
 } from '@/utils/globalPageProps';
-import { getApiToken, getBaseEditingUrl } from '../apiToken';
 import { executeQuery } from '../executeQuery';
 import { type BuildVariablesFn, resolveRouteContext } from '../routeContext';
 import type { ContentComponent, RealtimeComponent } from './types';
@@ -57,23 +56,13 @@ export function generatePageComponent<
     ]);
 
     const { realtimeComponent: RealTime, contentComponent: Content } = options;
-    const apiToken = includeDrafts ? await getApiToken() : undefined;
-    const baseEditingUrl = apiToken
-      ? await getBaseEditingUrl(apiToken)
-      : undefined;
 
-    // Subscribes with the same draft settings executeQuery used to fetch `data`
     const page = includeDrafts ? (
       <RealTime
         pageProps={pageProps}
         query={options.query}
         variables={variables}
         initialData={data}
-        token={apiToken!}
-        includeDrafts
-        excludeInvalid
-        contentLink={baseEditingUrl ? 'v1' : undefined}
-        baseEditingUrl={baseEditingUrl}
       />
     ) : (
       <Content {...pageProps} data={data} />

@@ -7,7 +7,8 @@ import { cache } from 'react';
  * from one website. Each project has its own API token, which reaches the site
  * in the first segment of the URL (`/<token>/en/home`). proxy.ts moves it to a
  * cookie, so the site's own links stay `/en/...`, and hands it to the page
- * in a request header.
+ * in a request header. proxy.ts does not run for the API routes: the real-time
+ * route reads the cookie itself.
  */
 
 /** The request header that carries the visitor's API token to the server */
@@ -54,6 +55,12 @@ export async function getApiToken(): Promise<string> {
   const token = (await headers()).get(API_TOKEN_HEADER);
   if (!isApiToken(token ?? undefined)) notFound();
   return token as string;
+}
+
+/** The API token in the visitor's cookie, for a route that proxy.ts skips */
+export async function getApiTokenFromCookie(): Promise<string | undefined> {
+  const token = (await cookies()).get(API_TOKEN_COOKIE)?.value;
+  return isApiToken(token) ? token : undefined;
 }
 
 type SiteResponse = {

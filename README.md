@@ -10,7 +10,7 @@
 
 # A Company Website Demo using Next.js 16 and DatoCMS
 
-> **This branch powers the demo projects of [try.datocms.com](https://try.datocms.com).** One deployment serves every demo project: the project's API token arrives in the first segment of the URL (`/<token>/en/home`), `proxy.ts` moves it to a cookie, and every query uses it (`lib/datocms/apiToken.ts`). Nothing is cached or prerendered, and there is no post-install step, because try.datocms.com sets up each project itself. To start your own project, use the `main` branch.
+> **This branch powers the demo projects of [try.datocms.com](https://try.datocms.com).** One deployment serves every demo project: the project's API token arrives in the first segment of the URL (`/<token>/en/home`), `proxy.ts` moves it to an httpOnly cookie, and every query uses it (`lib/datocms/apiToken.ts`). The token is thus visible in the first URL, but the pages do not contain it, and the real-time updates go through `/api/realtime-subscriptions`, which reads the cookie. Nothing is cached or prerendered, and there is no post-install step, because try.datocms.com sets up each project itself. The setup instructions below, with their environment variables, are those of the `main` branch: use it to start your own project.
 
 This example showcases a TypeScript Next.js 16 website with App Router (app) — using [DatoCMS](https://www.datocms.com/) as the data source.
 
@@ -42,8 +42,8 @@ app/                      Routes (Next.js App Router)
                           Posts, authors, tags, changelog entries and legal pages
     (docs-layout)/        The documentation area, with its own sidebar shell
   api/                    Endpoints for DatoCMS and Draft Mode: draft enable and
-                          disable, preview links, SEO analysis, cache
-                          invalidation, post-install setup
+                          disable, real-time updates, preview links, SEO
+                          analysis, cache invalidation, post-install setup
 components/
   sections/               One folder per block of the Page model's "Sections" field
   blocks/                 Blocks embedded in Structured Text (blog posts)
@@ -109,7 +109,7 @@ Once the setup of the project and repo is done, clone the repo locally.
 
 In your DatoCMS' project, go to the **Settings** menu at the top and click **API tokens**.
 
-Create three DatoCMS API tokens: `CDA Only (Published)`, `CDA Only (Draft)`, and `CMA Only (Read)`.
+The website uses a single API token, `Content read-only`. If your project does not have it, create it with access to the Content Delivery API, the Content Delivery API with draft content, and the Content Management API, and give it a role that can only read.
 
 Next, copy the `.env.example` file in this directory to `.env` (which will be ignored by Git):
 
@@ -117,7 +117,7 @@ Next, copy the `.env.example` file in this directory to `.env` (which will be ig
 cp .env.example .env
 ```
 
-and set `DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN`, `DATOCMS_DRAFT_CONTENT_CDA_TOKEN`, and `DATOCMS_CMA_TOKEN` with the matching token values. Set `DATOCMS_BASE_EDITING_URL` to your project's admin URL (`https://<your-project>.admin.datocms.com`): Content Link uses it to open the clicked field in DatoCMS.
+and set `DATOCMS_READONLY_API_TOKEN` to the value of that token. Set `DATOCMS_BASE_EDITING_URL` to your project's admin URL (`https://<your-project>.admin.datocms.com`): Content Link uses it to open the clicked field in DatoCMS.
 
 Then set the three secret tokens that guard the endpoints used for Web Previews, SEO/Readability Analysis and cache invalidation. Generate a different, cryptographically-secure random string for each of them (`openssl rand -hex 32` is a good way to do it) — never reuse the same value across projects:
 
@@ -131,6 +131,12 @@ CACHE_INVALIDATION_SECRET_TOKEN=<random string>
 `DRAFT_SECRET_TOKEN` is also the password the site's Draft Mode toggle asks for.
 
 > If you deployed this demo with the "Deploy with DatoCMS" button, these three secrets were generated randomly for you and shown on the last step of the setup wizard. If you no longer have them, set new ones from your hosting provider's environment variable settings.
+
+#### How the API token is used
+
+`DATOCMS_READONLY_API_TOKEN` also reads drafts, so it stays on the server: never give it a `NEXT_PUBLIC_` name, and never pass it to a client component.
+
+The server selects published content or drafts from the Draft Mode session, for the pages and for the real-time updates. `RealTime.tsx` subscribes through `/api/realtime-subscriptions`, which opens the channel with the token and gives the browser only its URL.
 
 #### Run your project locally
 
@@ -168,6 +174,7 @@ It is highly recommended to follow [these instructions](https://gql-tada.0no.co/
 **Building with AI:** [agent skills](https://www.datocms.com/docs/agent-skills) turn coding assistants (Claude Code, Cursor) into expert DatoCMS developers, with full read and write access through the CLI. No local terminal? Use the [MCP server](https://www.datocms.com/docs/mcp-server).
 
 **Talking to DatoCMS from code:**
+
 - [Content Delivery API](https://www.datocms.com/docs/content-delivery-api) (CDA): the fast, read-only GraphQL API that your website or app uses to fetch published content.
 - [Content Management API](https://www.datocms.com/docs/content-management-api) (CMA): the REST API that creates and updates content, models, and project settings, for scripts, migrations, and integrations.
 - [CLI](https://www.datocms.com/docs/cli): the terminal tool for schema migrations, and for imports from Contentful and WordPress.
@@ -175,6 +182,5 @@ It is highly recommended to follow [these instructions](https://gql-tada.0no.co/
 **Framework guides:** recipes that go from start to end for fetching content, rendering Structured Text, optimizing images and video, handling SEO, and setting up live preview with visual editing in [Next.js](https://www.datocms.com/docs/next-js), [Nuxt](https://www.datocms.com/docs/nuxt), [Svelte](https://www.datocms.com/docs/svelte), and [Astro](https://www.datocms.com/docs/astro).
 
 **Want a head start?** Browse our [starter projects](https://www.datocms.com/starters): sites that are ready to deploy, for the popular frameworks.
-
 
 <!--datocms-autoinclude-footer end-->
