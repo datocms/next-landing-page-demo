@@ -21,17 +21,9 @@
     "DATOCMS_BASE_EDITING_URL": {
       "type": "datocmsProjectUrl"
     },
-    "DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN": {
+    "DATOCMS_READONLY_API_TOKEN": {
       "type": "datocmsAccessToken",
-      "tokenName": "CDA Only (Published)"
-    },
-    "DATOCMS_DRAFT_CONTENT_CDA_TOKEN": {
-      "type": "datocmsAccessToken",
-      "tokenName": "CDA Only (Draft)"
-    },
-    "DATOCMS_CMA_TOKEN": {
-      "type": "datocmsAccessToken",
-      "tokenName": "CMA Only (Read)"
+      "tokenName": "Content read-only"
     }
   },
   "buildCommand": "npm run build",

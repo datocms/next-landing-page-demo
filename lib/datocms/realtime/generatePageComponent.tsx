@@ -57,18 +57,12 @@ export function generatePageComponent<
 
     const { realtimeComponent: RealTime, contentComponent: Content } = options;
 
-    // Subscribes with the same draft settings executeQuery used to fetch `data`
     const page = includeDrafts ? (
       <RealTime
         pageProps={pageProps}
         query={options.query}
         variables={variables}
         initialData={data}
-        token={process.env.DATOCMS_DRAFT_CONTENT_CDA_TOKEN!}
-        includeDrafts
-        excludeInvalid
-        contentLink="v1"
-        baseEditingUrl={process.env.DATOCMS_BASE_EDITING_URL}
       />
     ) : (
       <Content {...pageProps} data={data} />

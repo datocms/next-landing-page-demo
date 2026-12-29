@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
 
     // Read the record from the environment the editor is working in
     const client = buildClient({
-      apiToken: process.env.DATOCMS_CMA_TOKEN || '',
+      apiToken: process.env.DATOCMS_READONLY_API_TOKEN || '',
       environment: sandboxEnvironmentId,
     });
 
